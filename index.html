@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Variant Verdict — GTIN grouping desk</title>
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1d2420;--mut:#6b716b;--line:#ded8c8;--V:#1f7a4d;--Vb:#dff0e5;--D:#a86a08;--Db:#faedcf;--S:#b3372e;--Sb:#f8dcd7;--N:#5e4aa8;--Nb:#e6e0f6;--acc:#1d2420;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme=light]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181a;--card:#1e2224;--ink:#ece8dc;--mut:#98a09a;--line:#33393b;--V:#5fd39a;--Vb:#173a29;--D:#f0b955;--Db:#40300f;--S:#f38b82;--Sb:#45201d;--N:#b6a6f2;--Nb:#2b2450;--acc:#ece8dc}}
+:root[data-theme=dark]{--bg:#15181a;--card:#1e2224;--ink:#ece8dc;--mut:#98a09a;--line:#33393b;--V:#5fd39a;--Vb:#173a29;--D:#f0b955;--Db:#40300f;--S:#f38b82;--Sb:#45201d;--N:#b6a6f2;--Nb:#2b2450;--acc:#ece8dc}
+*{box-sizing:border-box;margin:0;padding:0}:root{padding-top:var(--sat);padding-bottom:var(--sab)}html,body{background:var(--bg)}
+body{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+h1,h2,.serif{font-family:Georgia,'Iowan Old Style',serif;letter-spacing:-.01em}
+.mono{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:12px}
+header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px}
+h1{font-size:30px;line-height:1.1}h1 small{display:block;font:13px system-ui;color:var(--mut);margin-top:6px;letter-spacing:0;max-width:60ch}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--ink);background:var(--acc);color:var(--bg);padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}.btn:hover{opacity:.85}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:18px}
+.lg{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:10px 12px}
+.lg b{display:block;font-family:Georgia,serif;font-size:15px}.lg span{color:var(--mut);font-size:12.5px}.lg em{display:block;font-style:normal;font-size:12.5px;margin-top:4px}
+.lg.V{border-left-color:var(--V)}.lg.D{border-left-color:var(--D)}.lg.S{border-left-color:var(--S)}.lg.N{border-left-color:var(--N)}
+#dz{border:2px dashed var(--line);border-radius:12px;padding:38px 18px;text-align:center;background:var(--card);cursor:pointer}
+#dz.on{border-color:var(--ink)}#dz h2{font-size:21px;margin-bottom:4px}#dz p{color:var(--mut)}#dz .btn{margin-top:14px}
+.health{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mut);margin:14px 0}.health b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.tile.on{outline:2px solid var(--ink)}.tile .n{font:700 30px Georgia,serif;line-height:1}.tile .l{font-size:12.5px;color:var(--mut)}
+.tile.V .n{color:var(--V)}.tile.D .n{color:var(--D)}.tile.S .n{color:var(--S)}.tile.N .n{color:var(--N)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.gh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.gh h2{font-size:18px}.gh .sub{color:var(--mut);font-size:12.5px}.gh .act{font-size:13px;margin-top:4px}
+.head{display:inline-block;font:700 12px system-ui;padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.h-V{background:var(--Vb);color:var(--V)}.h-D{background:var(--Db);color:var(--D)}.h-S{background:var(--Sb);color:var(--S)}.h-N{background:var(--Nb);color:var(--N)}
+.ox{overflow-x:auto}table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr.ov td{background:color-mix(in srgb,var(--D) 8%,transparent)}
+.ttl{max-width:340px;font-size:13px}.vals span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:0 4px 3px 0;font-size:12px}
+select.st{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-weight:700;background:var(--card)}
+select.V{color:var(--V)}select.D{color:var(--D)}select.S{color:var(--S)}select.N{color:var(--N)}
+.why{font-size:12px;background:none;border:none;color:var(--mut);cursor:pointer;text-decoration:underline}
+.tr td{background:var(--bg)}.tr ul{list-style:none}.tr li{padding:4px 0 4px 22px;position:relative;font-size:13px}
+.tr li:before{position:absolute;left:0;font-weight:700}.tr li.bad:before{content:'✕';color:var(--S)}.tr li.warn:before{content:'!';color:var(--D)}.tr li.ok:before{content:'✓';color:var(--V)}.tr li.info:before{content:'·';color:var(--mut)}
+.tr li i{font-style:normal;font-weight:700;margin-right:6px}.tag{font-size:11px;background:var(--Db);color:var(--D);padding:1px 6px;border-radius:4px;margin-left:6px}
+.gf{padding:12px 16px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line)}.gf b{color:var(--ink)}
+input.note{border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%;min-width:120px;background:var(--card);font-size:12px}
+.allb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--Sb);border:1px solid var(--S);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.err{background:var(--Sb);color:var(--S);padding:12px 14px;border-radius:8px;margin:12px 0}
+@media(max-width:640px){h1{font-size:24px}}
+</style></head><body>
+<header><h1>Variant Verdict<small>Drop a Wall-E export. Every GTIN gets a verdict, the reasons behind it, and what to do next — with your override, in one place.</small></h1><button class="btn g" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='dark'?'light':(matchMedia('(prefers-color-scheme: dark)').matches&&!document.documentElement.dataset.theme?'light':'dark')">◐ Theme</button></header>
+<div class="legend">
+<div class="lg V"><b>Variant</b><span>Same product, differs only on the declared attribute.</span><em>→ Keep grouped.</em></div>
+<div class="lg D"><b>Variant · Data Not Available</b><span>Looks like a variant, but the proof is missing or contradicted.</span><em>→ Fix / enrich the attribute.</em></div>
+<div class="lg S"><b>Stand Alone</b><span>Different brand, material, function, title — or nothing to compare to.</span><em>→ Take out of the group.</em></div>
+<div class="lg N"><b>Not Sure</b><span>Can't tell what the product is (no images, unreadable, mixed content).</span><em>→ Get data first.</em></div></div>
+<div id="up"><div id="dz"><h2>Drop WALLE .html / .mhtml files</h2><p>Multiple files welcome. Everything is processed in your browser — nothing is uploaded.</p><input type="file" id="fi" accept=".html,.htm,.mhtml" multiple hidden><button class="btn" onclick="fi.click()">Choose files</button> <button class="btn g" onclick="run([{name:'demo-export.html',text:demoHTML()}])">Try demo data</button></div></div>
+<div id="out"></div>
+<script>
+const SLOTS={"Haircare — Product Type":[["Shampoo","shampoo|shampo"],["Conditioner","conditioner|conditioning rinse"],["Shampoo + Conditioner","2-in-1|2 in 1|shampoo and conditioner|shampoo & conditioner"],["Hair Mask / Treatment","hair mask|hair treatment|deep conditioner|hair pack"],["Hair Serum / Oil","hair serum|hair oil|argan oil|hair elixir|hair drops"],["Hair Colour / Dye","hair color|hair colour|hair dye|hair tint|root cover"],["Dry Shampoo","dry shampoo"],["Leave-In Conditioner","leave-in|leave in conditioner"],["Hair Styling","hair gel|hair wax|pomade|hair spray|hairspray|hair mousse|styling cream|hair clay|hair paste"],["Hair Growth / Scalp","hair growth|scalp serum|scalp treatment|hair loss|anti-hair loss|regrowth"]],"Haircare — Hair Benefit":[["Moisturising / Hydrating","moistur|hydrat|dry hair|moisture"],["Volumising","volumis|volumiz|volume|volum|thickening|thin hair"],["Strengthening / Repair","strengthen|repair|damaged|breakage|keratin|bond repair|reconstruct"],["Smoothing / Frizz","smooth|frizz|anti-frizz|de-frizz|sleek"],["Colour Protection","colour protect|color protect|colour safe|color safe|colour treated|color treated|coloured hair|colored hair"],["Clarifying / Cleansing","clarif|deep clean|buildup|detox"],["Shine / Gloss","shin|gloss|glossy|luminous|radiant hair"],["Curl / Wave","curl|curly|wave|wavy|coil|coily|natural hair|afro"],["Anti-Dandruff / Scalp","dandruff|anti-dandruff|scalp|flake|itch"],["Lengthening / Growth","length|long hair|growth stimulat|thinning"]],"Skincare — Product Type":[["Cleanser / Face Wash","face wash|facial cleanser|face cleanser|cleansing gel|cleansing foam|foaming cleanser|micellar"],["Toner","toner|face toner|facial toner|essence|mist"],["Serum","serum|face serum|facial serum"],["Moisturiser / Cream","moisturiser|moisturizer|face cream|facial cream|face lotion|day cream|night cream|face moistur"],["Eye Cream","eye cream|eye gel|eye serum|eye contour|under-eye"],["Sunscreen / SPF","sunscreen|sun cream|spf|sunblock|sun protect"],["Face Mask","face mask|sheet mask|clay mask|peel-off mask|mud mask|overnight mask"],["Exfoliator / Scrub","exfoliat|scrub|peel|aha|bha|glycolic|salicylic|lactic acid"],["Body Lotion / Cream","body lotion|body cream|body moistur|body butter|body milk|body oil"],["Lip Balm / Treatment","lip balm|lip butter|lip treatment|lip mask|lip serum"],["Spot Treatment / Acne","spot treat|acne treat|pimple patch|blemish|acne gel|anti-acne|spot gel"],["Retinol / Anti-Age","retinol|retinoid|anti-age|anti-wrinkle|firming|lifting serum"]],"Skincare — Skin Concern":[["Oily / Acne-Prone","oily skin|acne|breakout|pore|mattif|sebum|blemish|acne-prone"],["Dry / Dehydrated","dry skin|dehydrat|intense moist|very dry|flaky skin"],["Sensitive","sensitive skin|gentle|fragrance.free|hypoallergenic|calming"],["Anti-Ageing","anti-age|anti-aging|anti-ageing|wrinkle|fine line|firming|lifting|collagen"],["Brightening / Glow","brighten|glow|radiance|vitamin c|niacinamide|dark spot|pigment|even tone"],["Soothing / Redness","sooth|redness|rosacea|calm|centella|cica|irritat"]],"Oral Care — Product Type":[["Toothpaste","toothpaste|tooth paste|dentifrice"],["Mouthwash / Rinse","mouthwash|mouth rinse|oral rinse|mouth wash"],["Toothbrush","toothbrush|tooth brush"],["Teeth Whitening","teeth whiten|tooth whiten|whitening strip|whitening pen|whitening gel"],["Dental Floss / Picks","dental floss|floss pick|interdental|water flosser"],["Denture Care","denture|dental plate"]],"Body Care — Product Type":[["Body Wash / Shower Gel","body wash|shower gel|shower cream|bath gel"],["Bar Soap","bar soap|soap bar|bath soap|bathing bar"],["Hand Wash","hand wash|hand soap|hand cleanser|handwash"],["Hand Cream / Lotion","hand cream|hand lotion|hand moistur|hand balm"],["Deodorant / Antiperspirant","deodorant|antiperspirant|deo|body odour"],["Body Scrub","body scrub|exfoliating scrub|sugar scrub|salt scrub"],["Bubble Bath / Bath Soak","bubble bath|bath soak|bath salt|bath bomb|bath oil"],["Foot Cream / Lotion","foot cream|foot lotion|foot balm|heel cream|foot care"],["Talcum / Body Powder","talcum|talc|body powder|dusting powder"]],"Fragrance — Format":[["Eau de Parfum","eau de parfum|edp"],["Eau de Toilette","eau de toilette|edt"],["Eau de Cologne","eau de cologne|edc"],["Body Spray","body spray|body mist|body splash"],["Perfume Oil","perfume oil|fragrance oil|attar|oud oil"],["Solid Perfume","solid perfume|perfume balm"]],"Fragrance — Gender Target":[["For Men","for men|men's|pour homme|for him|masculine"],["For Women","for women|women's|pour femme|for her|feminine"],["Unisex","unisex|gender neutral|for all"]],"Medicine — Condition Treated":[["Pain Relief","pain relief|painkiller|analgesic|headache|migraine|back pain|muscle pain"],["Cold & Flu","cold|flu|cough|sore throat|congestion|decongestant|runny nose|nasal"],["Allergy","allergy|antihistamine|hayfever|hay fever|allergic"],["Digestive / Antacid","indigestion|antacid|heartburn|acid reflux|bloating|laxative|constipation|diarrhea|diarrhoea|ibs"],["Sleep Aid","sleep aid|sleep tablet|melatonin|sleep supplement|insomnia"],["Vitamin / Supplement","vitamin|multivitamin|mineral|zinc|iron|calcium|omega|fish oil|probiotic"],["Skin Condition","eczema|psoriasis|rash|itch|antifungal|fungal|athletes foot|tinea"],["Eye Care","eye drop|eye wash|dry eye|conjunctiv|eye care"],["First Aid","bandage|plaster|antiseptic|wound|dressing|burn cream"],["Weight Management","weight loss|fat burner|appetite suppress|diet pill|slimming"]],"Medicine — Age Target":[["Children's / Kids","children's|childrens|for kids|kids formula|kids vitamin|junior formula|toddler formula|gummies for kids"],["Infant","infant|baby formula|newborn"],["Adult","adult formula|for adults|adult vitamin|adult multivitamin|adult"],["Senior / 50+","senior formula|for seniors|50+|60+|mature adult"]],"Baby — Product Type":[["Baby Shampoo","baby shampoo|infant shampoo"],["Baby Wash / Soap","baby wash|baby soap|baby cleanser|baby bath"],["Baby Lotion / Cream","baby lotion|baby cream|baby moistur|baby oil|baby balm"],["Nappy / Diaper Cream","nappy cream|diaper cream|nappy rash|diaper rash|barrier cream|bum cream"],["Baby Wipes","baby wipe|wet wipe|infant wipe"],["Baby Food / Formula","baby food|baby formula|infant formula|baby cereal|puree|baby pouche"],["Baby Powder","baby powder|talc"],["Nappy / Diaper","nappy|diaper|pull-up|pull up nappy"]]};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lc=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+const ND=new Set(['other','multicolor','n/a','-','','various','assorted','multi','multiple']),nd=v=>!v||ND.has(lc(v));
+const LBL={VARIANT:'Variant',VDNA:'Variant · Data N/A',SA:'Stand Alone',NSBD:'Not Sure'},CL={VARIANT:'V',VDNA:'D',SA:'S',NSBD:'N'};
+const KEYS=['GTIN','Brand','Product Type','Product Name','Variant Attribute Names','Actual Color','Color','Size','Scent','Flavor','Flavour','Ink Color','Count Per Pack','Multipack Quantity','Pattern','Theme'];
+const NONLAT=/[\u0400-\u04FF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7A3\u0600-\u06FF\u0900-\u097F\u0370-\u03FF\u0590-\u05FF]/;
+// ── slots (SOP usage/function vocabulary, reused from the original tool)
+const CS=Object.entries(SLOTS).map(([name,b])=>({name,fam:name.split(' — ')[0],b:b.map(([label,t])=>({label,re:new RegExp('(?:^|[\\s\\-/,()])('+t.split('|').map(x=>x.replace(/\s+/g,'[\\s\\-]+')).join('|')+')(?:[\\s\\-/,()]|$)','i')}))}));
+const usage=(t,fams)=>{const o={};CS.forEach(s=>{if(fams&&!fams.has(s.fam))return;const b=s.b.find(b=>b.re.test(t));if(b)o[s.name]=b.label});return o};
+const uConf=(a,b)=>Object.keys(a).filter(k=>b[k]&&b[k]!==a[k]);
+// ── base-data detectors
+const MATS=['faux leather','faux fur','terry cloth','genuine leather','cotton','linen','silk','wool','cashmere','leather','suede','hemp','jute','bamboo','polyester','nylon','rayon','viscose','acrylic','spandex','elastane','lycra','modal','microfiber','polypropylene','denim','satin','velvet','chiffon','fleece','canvas','corduroy','tweed','jersey','lace','mesh','flannel','sherpa','twill'];
+const mats=t=>{t=lc(t);const f=MATS.filter(m=>new RegExp('\\b'+m.replace(/ /g,'\\s+')+'\\b').test(t));return f.filter(m=>!f.some(o=>o!==m&&o.includes(m)))};
+const kw=(list,t)=>list.filter(m=>new RegExp('\\b'+m.replace(/ /g,'[\\s-]*')+'\\b','i').test(t));
+const NECK=['crew neck','round neck','halter neck','v neck'],FIT=['loose fit','relaxed fit','slim fit'];
+const HINTS=[['plush toy',/\bplush(es)?\b|stuffed (animal|toy)|teddy/],['footwear',/\bshoes?\b|sneaker|\bboots?\b|sandals?\b|slippers?\b/],['apparel',/\bshirt|\bpants?\b|\bdress(es)?\b|jacket|sweater|hoodie|jeans|skirt|blouse/],['fragrance / laundry',/\bscent\b|fragrance|perfume|cologne|laundry|detergent/],['electronics',/printer|cartridge|\bink\b|toner|laptop|smartphone|\bcamera\b|\bmonitor\b/],['home decor',/\brug\b|carpet|curtain|pillow|blanket|bedding/],['supplement / medicine',/vitamin|supplement|capsule|medicine/],['food',/snack|candy|chocolate|beverage|juice|soda|coffee|cereal|cookie|\bfood\b/],['bag',/handbag|backpack|luggage|suitcase|tote bag|\bpurse\b/],['jewelry',/necklace|bracelet|earring|jewel|pendant/],['personal care',/shampoo|conditioner|body wash|lotion|skincare|moisturi[sz]er/]];
+const hint=t=>{t=lc(t);return (HINTS.find(([,r])=>r.test(t))||[])[0]||null};
+const CLAIM=/(gluten[\s-]?free|sugar[\s-]?free|fat[\s-]?free|non[\s-]?gmo|gmo[\s-]?free|dairy[\s-]?free|nut[\s-]?free|organic|vegan)/gi;
+// size check: PASS / NF (not found, no conflict) / DISC (different size in text)
+const LS=/\b(5xl|4xl|3xl|2xl|xxl|xl|large|medium|small|xs|xxs)\b/g,NU=/\b(\d+(?:\.\d+)?)\s*(fl\.?\s*oz|oz|ml|lbs?|kg|mg|g|ft|in|cm|mm|count|ct|pk|pack|piece|pc|pair|set)\b/g;
+function chk(v,t){v=lc(v);t=lc(t);if(!v||!t)return 'NF';if(/^(free size|one size|one size fits all|os|osfa)$/.test(v))return 'PASS';
+ const L=x=>[...x.matchAll(LS)].map(m=>m[1]),U=x=>[...x.matchAll(NU)].map(m=>m[1]+m[2].replace(/[\s.]/g,''));
+ for(const f of [L,U]){const a=f(v);if(a.length){const b=f(t);return !b.length?'NF':a.every(x=>b.includes(x))?'PASS':'DISC'}}
+ const w=v.split(/[\s/&+,]+/).filter(x=>x.length>2||/\d/.test(x));return w.some(x=>t.includes(x))?'PASS':'NF'}
+// ── parse a Wall-E export (same DOM structure the original tool reads)
+function blockText(el){let o='';(function w(n){if(n.nodeType===3){o+=n.textContent;return}if(n.nodeType!==1)return;[...n.childNodes].forEach(w);if(/^(LI|P|DIV|BR|TR|TD|H\d|UL|OL)$/.test(n.tagName))o+=' '})(el);return o.replace(/\s+/g,' ').replace(/\bread (more|less)\s*$/i,'').trim()}
+const norm=k=>String(k||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function parse(html){
+ const doc=new DOMParser().parseFromString(html,'text/html'),R={};
+ doc.querySelectorAll('[class*="key-row"]').forEach(r=>{const c=[...r.children];if(c.length<2)return;const k=c[0].textContent.replace(/\s+/g,' ').trim();if(k&&!R[k])R[k]=c.slice(1)});
+ const clean=x=>{const v=x.textContent.replace(/\s+/g,' ').trim();return v==='-'||v.length>400||/^<[a-z]/i.test(v)?'':v};
+ const T={};Object.keys(R).forEach(k=>T[k]=R[k].map(clean));
+ const g=k=>T[k]||[],img=k=>(R[k]||[]).map(c=>{const i=c.querySelector('img');return{alt:i?.alt||'',src:i?.getAttribute('src')||''}});
+ const desc=k=>(R[k]||[]).map(blockText);
+ let sd=desc('Product Short Description'),ld=desc('Product Long Description');
+ if(!sd.length&&!ld.length){const dc=[...doc.querySelectorAll('[class*="gtin-description-cell"]')],h=Math.ceil(dc.length/2);sd=dc.slice(0,h).map(blockText);ld=dc.slice(h).map(blockText)}
+ const mi=img('Main Image URL'),si=img('Product Secondary Image URL');
+ const n=Math.max(g('GTIN').length,g('Product Name').length,g('Brand').length),P=[];
+ const labels=Object.keys(T),find=a=>labels.find(l=>norm(l)===norm(a));
+ for(let i=0;i<n;i++){const v=k=>g(k)[i]||'';
+  const rows={};labels.forEach(l=>{if(!/^(Action|Grouping|Main Image URL|Product Secondary Image URL|Product Short Description|Product Long Description)$/.test(l)&&l)rows[l]=T[l][i]||''});
+  P.push({i:i+1,gtin:v('GTIN')||v('Item ID')||'—',title:v('Product Name'),brand:v('Brand'),type:v('Product Type'),color:v('Color'),actualColor:v('Actual Color'),size:v('Size')||v('Clothing Size'),scent:v('Scent'),flavor:v('Flavor')||v('Flavour'),inkColor:v('Ink Color'),multipack:v('Multipack Quantity'),cpp:v('Count Per Pack'),pattern:v('Pattern')||v('Theme'),
+  van:v('Variant Attribute Names').split(/[|,;]+/).map(lc).filter(Boolean),rows,sd:sd[i]||'',ld:ld[i]||'',mAlt:mi[i]?.alt||'',mSrc:mi[i]?.src||'',sSrc:si[i]?.src||'',sAlt:si[i]?.alt||''})}
+ const need=['GTIN','Brand','Product Name','Variant Attribute Names'];
+ return{P,health:{n,found:labels.length,total:labels.length,missing:need.filter(k=>!find(k)),desc:sd.some(Boolean)||ld.some(Boolean),imgs:mi.filter(x=>x.src||x.alt).length}};
+}
+const nb=b=>{b=(b||'').trim();const p=b.split(/[|/;]+/).map(s=>s.trim()).filter(Boolean);return p.length>1&&new Set(p.map(lc)).size===1?p[0]:b};
+const base=p=>[p.title,p.sd,p.ld].filter(Boolean).join(' ');
+const sub=(a,b)=>a.every(x=>b.includes(x)),compat=(a,b)=>!a.length||!b.length||sub(a,b)||sub(b,a);
+const sigOf=(p,ex)=>{if(ex)return '';const m=mats(base(p));return m.length?[...m].sort().join(', '):''};
+// ── category by VOTE across the whole group (original looked only at GTIN #1)
+const CATS=[['clothing',/shirt|pant|dress|jacket|shoe|clothing|apparel|sock|sweater|hoodie|jeans|\btee\b/],['book',/\bbooks?\b|novel|paperback|hardcover|textbook/],['fragrance',/scent|fragrance|laundry|detergent|perfume|cologne|shampoo|conditioner/],['medicine',/medicine|vitamin|supplement|tablet|capsule/],['food',/snack|candy|chocolate|beverage|drink|juice|coffee|tea\b|sauce|spice|cereal|cookie|food/],['furniture',/table|chair|sofa|couch|furniture|desk\b|dresser|bench|shelv|cabinet/]];
+function catOf(P){const c={};P.forEach(p=>{const t=lc(p.type+' '+p.title);const h=CATS.find(([,r])=>r.test(t));const k=h?h[0]:'generic';c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]}
+// ── STEP 1: split the file into candidate groups (brand → neck → fit → material → function)
+function cluster(P){
+ const ex=['fragrance','food','medicine','book'].includes(catOf(P)),app=catOf(P)==='clothing';
+ const ms=P.map(p=>ex?[]:mats(base(p)).sort());
+ const B=new Map();
+ P.forEach((p,i)=>{const b=nb(p.brand),bk=(b&&!nd(b)?lc(b):'(no brand)');const t=base(p);
+  const k=[bk,app?kw(NECK,t).sort().join(','):'',app?kw(FIT,t).sort().join(','):''].join('‖');
+  if(!B.has(k))B.set(k,{P:[],M:[],brand:b||'(no brand)',neck:app?kw(NECK,t).join(','):'',fit:app?kw(FIT,t).join(','):'',mg:[]});
+  const bk2=B.get(k);
+  // material sub-groups: join the first group whose materials overlap (subset either way); no-material GTINs ride with the only group
+  let g=ms[i].length?bk2.mg.find(x=>x.set.length&&compat(x.set,ms[i])):null;
+  if(!g){g={set:[],P:[]};if(ms[i].length||!bk2.mg.length)bk2.mg.push(g);else g=bk2.mg[0]}
+  ms[i].forEach(m=>{if(!g.set.includes(m))g.set.push(m)});g.P.push(p)});
+ B.forEach(b=>{const gs=b.mg.filter(x=>x.P.length);b.parts=gs.map(x=>({P:x.P,mat:x.set.join(', ')}));b.multiMat=gs.length>1});
+ const out=[];
+ B.forEach(bb=>bb.parts.forEach(part=>{const b={P:part.P,brand:bb.brand,neck:bb.neck,fit:bb.fit,mat:part.mat,multiMat:bb.multiMat}; // usage split: only inside the dominant product family, conflict = same slot, different label
+  const pr=b.P.map(p=>usage([p.title,p.mAlt].join(' '),null)),cov={};
+  pr.forEach(o=>new Set(Object.keys(o).map(s=>s.split(' — ')[0])).forEach(f=>cov[f]=(cov[f]||0)+1));
+  const top=Math.max(0,...Object.values(cov)),dom=new Set(Object.keys(cov).filter(f=>cov[f]===top&&top>=2));
+  const buckets=[];
+  b.P.forEach((p,i)=>{const o=usage([p.title,p.mAlt].join(' '),dom.size?dom:null);let t=buckets.find(x=>!uConf(x.prof,o).length);
+   if(!t){t={prof:{},P:[]};buckets.push(t)}Object.assign(t.prof,o);t.P.push(p)});
+  buckets.forEach(t=>{const lab=Object.values(t.prof);out.push({P:t.P,label:['Brand: '+b.brand,b.neck&&'Neck: '+b.neck,b.fit&&'Fit: '+b.fit,b.multiMat&&'Material: '+(b.mat||'not specified'),buckets.length>1&&'Function: '+(lab.join(' / ')||'unspecified')].filter(Boolean).join(' · '),split:buckets.length>1})})}));
+ return out}
+// ── STEP 2: judge one candidate group. Every rule runs for every GTIN; nothing is hidden behind "first match wins"
+function analyze(P){
+ const n=P.length,cat=catOf(P),ex=['fragrance','food','medicine','book'].includes(cat);
+ const sig=P.map(p=>sigOf(p,ex)),cnt={};sig.filter(Boolean).forEach(s=>cnt[s]=(cnt[s]||0)+1);
+ const domMat=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'',matOn=sig.filter(Boolean).length>=2;
+ const comp=t=>[...lc(t).matchAll(/(\d{1,3})\s*%\s*([a-z]+(?: [a-z]+)?)/g)].map(m=>({pct:+m[1],mat:m[2]})).filter(x=>MATS.some(k=>x.mat.includes(k)));
+ const blendOK=(s,p)=>{if(s===domMat||compat(s.split(', '),domMat.split(', ')))return true;const c=comp(base(p)),dp=domMat.split(', ')[0];if(c.length){const m=[...c].sort((a,b)=>b.pct-a.pct)[0];return m.mat.includes(dp)&&100-m.pct<=15}return s.split(', ').length===1&&s===dp};
+ const rowOf=(p,a)=>{const k=Object.keys(p.rows).find(l=>norm(l)===norm(a));return k?p.rows[k]:''};
+ const vv=(p,a,i)=>{const r=/^(material|fabric)$/.test(a)?sig[i]:rowOf(p,a)||a==='color'||a==='colour'?p.color||p.actualColor:a==='size'?p.size:a==='scent'?p.scent:/^flavou?r$/.test(a)?p.flavor:/^(material|fabric)$/.test(a)?sig[i]:/ink/.test(a)?p.inkColor:/multipack|number_of_pieces/.test(a)?p.multipack||p.cpp:/count/.test(a)?p.cpp:/^(pattern|theme)$/.test(a)?p.pattern:'';return r||''};
+ const VA=P.map((p,i)=>{const vals={};p.van.forEach(a=>vals[a]=vv(p,a,i));const v=Object.values(vals);return{vals,has:p.van.length>0,allBad:p.van.length>0&&v.every(nd),good:v.some(x=>!nd(x))}});
+ const vans=[...new Set(P.flatMap(p=>p.van))],uni=vans.filter(a=>{const v=VA.map(x=>x.vals[a]).filter(x=>x&&!nd(x));return v.length>=2&&new Set(v.map(lc)).size===1});
+ const ALT=[['actualColor','Actual Color'],['size','Size / Clothing Size'],['scent','Scent'],['flavor','Flavor'],['multipack','Multipack Quantity'],['cpp','Count Per Pack'],['pattern','Pattern']];
+ const alt=uni.length?ALT.find(([k])=>{const v=P.map(p=>p[k]).filter(x=>x&&!nd(x));return v.length>=2&&new Set(v.map(lc)).size>1}):null;
+ // similarity on titles with each GTIN's own variant values removed (colour/size words no longer drag it down)
+ const strip=p=>{let t=lc(p.title);[p.color,p.actualColor,p.size,p.scent,p.flavor,p.inkColor,p.multipack,p.pattern].filter(v=>v&&!nd(v)).forEach(v=>{t=t.split(lc(v)).join(' ')});return new Set(t.split(/\W+/).filter(x=>x.length>1))};
+ const T=P.map(strip),ts=(a,b)=>{const x=[...a].filter(t=>b.has(t)).length;return x/(Math.max(a.size,b.size)||1)};
+ const sim=T.map((a,i)=>n<2?100:Math.round(T.reduce((s,b,j)=>j===i?s:s+ts(a,b),0)/(n-1)*100));
+ const brands=P.map(p=>nb(p.brand)),bset=[...new Set(brands.filter(b=>b&&!nd(b)).map(lc))];
+ const D=P.map((p,i)=>{
+  const f=[],add=(tag,lvl,rule,msg)=>f.push({tag,lvl,rule,msg}),va=VA[i];
+  const hasImg=!!(p.mSrc||p.sSrc||p.mAlt||p.sAlt),hasT=!!p.title,hasD=!!(p.sd||p.ld),all=base(p);
+  const lang=cat==='book'?[p.sd,p.ld].join(' '):all,latin=cat==='book'&&!lang.trim()?va.has&&va.good:lang.replace(new RegExp(NONLAT.source,'g'),'').trim().length>=8;
+  // identification (Not Sure)
+  if(!hasImg&&!hasT&&!hasD)add('NSBD','bad','Identification','No name, image or description — nothing to identify the product from.');
+  else if(!hasImg)add('NSBD','bad','Identification','No main or secondary image — no visual reference to confirm the product.');
+  else add(null,'ok','Identification','Has images and text to identify from.');
+  if(all.trim()&&!latin)add('NSBD','bad','Language','Base data is entirely non-Latin script'+(cat==='book'?' (books: title may be foreign, description must be English + a variating attribute)':'')+'.');
+  const ph=hint(p.title);if(ph){const cnts={};(p.sd+'\n'+p.ld).replace(/colou?rs?[^.!?]*(computer|monitor|screen)[^.!?]*[.!?]?/gi,' ').replace(/\b(pair(ing)?|match(ing)?|style[dg]?)\s+(it\s+|this\s+)?with[^.!?]*[.!?]?/gi,' ').split(/(?<=[.!?])\s+|\n+/).forEach(l=>{if(l.split(/\s+/).length<4||/\b(not|without|non-?|excludes?|free of)\b/i.test(l))return;const h=hint(l);if(h&&h!==ph)cnts[h]=(cnts[h]||0)+1});
+   const o=Object.keys(cnts).find(h=>cnts[h]>2);if(o)add('NSBD','bad','Conflicting identity',`Title says ${ph}, but ${cnts[o]} description lines describe ${o}.`)}
+  // completeness
+  if(!hasT||!p.mSrc&&!p.mAlt)add('VDNA','bad','Name / Main Image',(!hasT?'Product Name':'Main Image')+' is blank.');
+  if(va.has&&Object.values(va.vals).some(v=>v&&NONLAT.test(v)))add('VDNA','bad','Attribute language','Variant attribute value is in a non-Latin script.');
+  // hard separators
+  if(bset.length&&(!brands[i]||nd(brands[i])||lc(brands[i])!==bset[0]))add('SA','bad','Brand',`Brand "${brands[i]||'blank'}" ≠ group brand "${bset[0]}".`);
+  else if(!bset.length)add(null,'warn','Brand','Brand is blank for every GTIN — verify brand before trusting this grouping.');
+  else add(null,'ok','Brand','Matches group brand "'+bset[0]+'".');
+  const selfMix=n===1&&sig[i]&&sig[i].includes(', ')&&(comp(all).length<2||comp(all).sort((a,b)=>b.pct-a.pct).slice(1).reduce((s,x)=>s+x.pct,0)>15);
+  const matAxis=p.van.some(a=>/^(material|fabric)$/.test(a));
+  if(matOn&&!matAxis&&sig[i]&&!blendOK(sig[i],p))add('SA','bad','Material',`Base data says "${sig[i]}" vs group "${domMat}" (more than a 15% blend gap).`);
+  else if(matOn&&!sig[i]&&Object.keys(cnt).length>1)add('SA','bad','Material','No material stated while the group already has 2+ different materials — can\'t tell which it belongs to.');
+  else if(selfMix&&!matAxis)add('SA','bad','Material','Own text names several materials with no blend % to reconcile them.');
+  else if(matOn)add(null,'ok','Material',sig[i]?'Consistent ('+sig[i]+').':'Not stated — allowed while the rest agree.');
+  const skipT=cat==='furniture'||cat==='clothing'&&va.has;
+  if(sim[i]<35&&n>2&&!skipT)add('SA','bad','Title',`Only ${sim[i]}% overlap with the rest, after removing variant words — likely a different product.`);
+  else if(n>1)add(null,sim[i]>=60?'ok':'warn','Title',`${sim[i]}% overlap with the rest (variant words ignored).`+(skipT?' Title check relaxed for '+cat+'.':''));
+  // variant axis
+  if(va.has&&va.allBad){const ac=p.actualColor&&!nd(p.actualColor)?p.actualColor:'';add('VDNA','bad','Variant value',ac?`Declared attribute is blank/generic. Actual Color has "${ac}" — use that.`:`"${p.van.join(', ')}" has no usable value.`)}
+  else if(va.has&&uni.some(a=>va.vals[a]&&!nd(va.vals[a])))add(null,'warn','Variant axis (Rule 7)',alt?`"${p.van.join(', ')}" is identical across the group — not the real differentiator. "${alt[1]}" actually varies; use it.`:`"${p.van.join(', ')}" is identical everywhere and nothing else differs — exact duplicates still tag Variant (Rule 4).`);
+  else if(va.has&&va.good){const txt=[p.title,p.sd,p.ld].join(' '),im=[p.mAlt,p.sAlt].join(' ');let dis=[],pass=0;
+   Object.entries(va.vals).forEach(([a,v])=>{if(nd(v))return;const t=chk(v,txt),m=im.trim()?chk(v,im):'NF';if(t==='PASS'||m==='PASS')pass++;else if(t==='DISC'||m==='DISC')dis.push(`${a}="${v}" but the title/image shows a different value`)});
+   if(dis.length)add('VDNA','bad','Attribute vs title',dis.join('; ')+'. Grouping is right, the data needs correcting.');
+   else add(null,pass?'ok':'info','Attribute vs title',pass?'Attribute value confirmed in title/description/image text.':'Value not mentioned in title, but nothing contradicts it.')}
+  else if(!va.has){if(sim[i]>=65&&bset.length===1)add(null,'warn','Variant attribute','No Variant Attribute Name set, but base data is consistent — Variant, needs enrichment.');else add('VDNA','bad','Variant attribute','No Variant Attribute Name set — the variant axis can\'t be confirmed.')}
+  const cl=[...new Set(all.match(CLAIM)||[])].map(lc);if(cl.length)add(null,'warn','Claims','Written claims to verify on the pack photo: '+cl.join(', ')+'.');
+  return{tag:(f.find(x=>x.tag)||{}).tag||'VARIANT',f,held:false,root:false}});
+ // group rules: one VDNA pulls confirmed variants down with it; lone GTIN can never be Variant
+ const vd=D.filter(d=>d.tag==='VDNA');
+ if(vd.length)D.forEach((d,i)=>{if(d.tag==='VARIANT'){d.tag='VDNA';d.held=true;d.f.push({tag:'VDNA',lvl:'warn',rule:'Held by group',msg:'Held back only because GTIN '+P[D.findIndex(x=>x.tag==='VDNA'&&!x.held)]?.gtin+' can\'t confirm its variant attribute — fix that one first.'})}else if(d.tag==='VDNA')d.root=true});
+ if(n===1&&(D[0].tag==='VARIANT'||D[0].tag==='VDNA')){D[0].f.unshift({tag:'SA',lvl:'bad',rule:'Single GTIN',msg:'Nothing to compare against — Variant needs ≥2 GTINs. Tag Stand Alone (Not a Duplicate).'});D[0].tag='SA'}
+ const c={VARIANT:0,VDNA:0,SA:0,NSBD:0};D.forEach(d=>c[d.tag]++);
+ let h,cls,act;
+ if(c.NSBD===n){h='Can\'t identify these products';cls='N';act='Get images / readable data, then re-run.'}
+ else if(c.NSBD){h='Some GTINs can\'t be identified';cls='N';act='Resolve the Not Sure GTINs first; the rest are judged below.'}
+ else if(n===1){h='Single GTIN — nothing to compare';cls='S';act='Tag Stand Alone. If siblings exist elsewhere, re-run them together.'}
+ else if(c.SA&&c.VARIANT){h='Mixed — split this group';cls='D';act='Move the Stand Alone GTINs out; the rest can stay.'}
+ else if(c.SA===n){h='Not variants';cls='S';act='Treat every GTIN as its own listing.'}
+ else if(c.VDNA&&!c.VARIANT){h='Variants — data needs work';cls='D';act='Fix the red-marked "root" GTINs; the others follow.'}
+ else{h='All GTINs are valid variants';cls='V';act='Keep grouped. Nothing to fix.'}
+ return{cat,D,c,h,cls,act,sim}}
+// ── every brand differs: nothing can be a variant, so show one group and mark all Stand Alone
+const allDiff=P=>{const b=P.map(p=>lc(nb(p.brand)));return P.length>1&&b.every(x=>!nd(x))&&new Set(b).size===P.length};
+function allBrands(P){
+ const D=P.map(p=>{const d=analyze([p]).D[0],f=d.f.filter(x=>x.rule!=='Single GTIN'&&x.rule!=='Brand');
+  f.unshift({tag:'SA',lvl:'bad',rule:'Brand',msg:`All brands are different — "${nb(p.brand)}" matches no other GTIN in this file.`});
+  return{tag:d.tag==='NSBD'?'NSBD':'SA',f,held:false,root:false}});
+ const c={VARIANT:0,VDNA:0,SA:0,NSBD:0};D.forEach(d=>c[d.tag]++);
+ return{cat:catOf(P),D,c,h:'All brands are different',cls:'S',act:c.NSBD?'Tag Stand Alone. The Not Sure GTINs still need data first.':'Tag every GTIN Stand Alone.',sim:[]}}
+// ── STATE + RENDER
+let ALLB=null,DATA=[],OV={},OPEN=new Set(),FILT='ALL',HEALTH=[];
+const fin=(g,i)=>OV[g+':'+i]?.tag||DATA[g].D[i].tag;
+async function run(files){$('#up').style.display='none';DATA=[];OV={};ALLB=null;HEALTH=[];
+ for(const f of files){const txt=typeof f.text==='function'?await f.text():f.text;const r=parse(txt);HEALTH.push({name:f.name,...r.health});
+  if(!r.P.length)continue;if(allDiff(r.P)){DATA.push({file:f.name,label:'Brands: '+r.P.map(p=>nb(p.brand)).join(', '),split:false,P:r.P,...allBrands(r.P)});continue}cluster(r.P).forEach(c=>{const a=analyze(c.P);DATA.push({file:f.name,label:c.label,split:c.split,P:c.P,...a})})}
+ render()}
+function vals(p){const dv=p.van.map(a=>{const k=Object.keys(p.rows).find(l=>norm(l)===norm(a));return[k||a,k?p.rows[k]:'']}).filter(x=>x[1]);if(dv.length)return dv.map(x=>`<span>${esc(x[0])}: ${esc(x[1])}</span>`).join('')+(p.actualColor&&!dv.some(x=>x[1]===p.actualColor)?`<span>Actual Color: ${esc(p.actualColor)}</span>`:'');return [['Color',p.color||p.actualColor],['Size',p.size],['Scent',p.scent],['Flavor',p.flavor],['Ink',p.inkColor],['Pack',p.multipack||p.cpp],['Pattern',p.pattern]].filter(x=>x[1]).map(x=>`<span>${x[0]}: ${esc(x[1])}</span>`).join('')||'<span style="color:var(--mut)">—</span>'}
+function render(){
+ const o=$('#out');if(!DATA.length){o.innerHTML='<div class="err">No GTIN columns were found. This tool reads Wall-E exports (rows containing “key-row” with one cell per GTIN). Check that you exported the comparison view as HTML.</div><button class="btn" onclick="location.reload()">Start over</button>';return}
+ const cnt={VARIANT:0,VDNA:0,SA:0,NSBD:0};let tot=0;DATA.forEach((g,gi)=>g.P.forEach((_,i)=>{cnt[fin(gi,i)]++;tot++}));
+ const ovn=Object.keys(OV).length;
+ o.innerHTML=`<div class="health">${HEALTH.map(h=>`<span><b>${esc(h.name)}</b>: ${h.n} GTINs · ${h.found} attribute rows read${h.missing.length?` · <b style="color:var(--S)">missing rows: ${h.missing.join(', ')}</b>`:''}${h.desc?'':' · no descriptions found'} · ${h.imgs} with image</span>`).join('')}</div>
+ ${brandBar()}
+ <div class="tiles">${['ALL','VARIANT','VDNA','SA','NSBD'].map(k=>`<button class="tile ${CL[k]||''} ${FILT===k?'on':''}" onclick="FILT='${k}';render()"><div class="n">${k==='ALL'?tot:cnt[k]}</div><div class="l">${k==='ALL'?'All GTINs · '+DATA.length+' groups':LBL[k]}</div></button>`).join('')}</div>
+ <div class="bar"><button class="btn" onclick="csv()">Download CSV</button><button class="btn g" onclick="tsv(this)">Copy GTIN → tag</button><button class="btn g" onclick="location.reload()">New files</button><span style="align-self:center;color:var(--mut);font-size:12.5px">${ovn?ovn+' manual override'+(ovn>1?'s':''):'Tip: change any tag with the dropdown — your call wins and is exported with a note.'}</span></div>
+ ${DATA.map((g,gi)=>{const rows=g.P.map((p,i)=>({p,i,t:fin(gi,i)})).filter(r=>FILT==='ALL'||r.t===FILT);if(!rows.length)return '';
+  return `<section class="grp"><div class="gh"><div><span class="head h-${g.cls}">${esc(g.h)}</span><h2>${esc(g.label)}</h2><div class="sub">${esc(g.file)} · ${g.P.length} GTIN${g.P.length>1?'s':''} · category: ${g.cat}${g.split?' · <b>auto-split from a larger table</b>':''}</div><div class="act">→ ${esc(g.act)}</div></div></div>
+  <div class="ox"><table><thead><tr><th>#</th><th>GTIN</th><th>Title</th><th>Variant values</th><th>Verdict</th><th>Why</th><th>Your note</th></tr></thead><tbody>${rows.map(({p,i,t})=>{const d=g.D[i],k=gi+':'+i,ov=OV[k],open=OPEN.has(k);
+   return `<tr class="${ov?'ov':''}"><td>${p.i}</td><td class="mono">${esc(p.gtin)}</td><td class="ttl">${esc(p.title||'—')}${p.mSrc?` <a class="mono" href="${esc(p.mSrc)}" target="_blank" rel="noopener">img↗</a>`:''}</td><td class="vals">${vals(p)}</td>
+   <td><select class="st ${CL[t]}" onchange="setOv(${gi},${i},this.value)">${Object.keys(LBL).map(x=>`<option value="${x}" ${x===t?'selected':''}>${LBL[x]}</option>`).join('')}</select>${ov?'<span class="tag">overridden</span>':d.root?'<span class="tag" style="background:var(--Sb);color:var(--S)">root cause</span>':d.held?'<span class="tag">held</span>':''}</td>
+   <td><button class="why" onclick="tg('${k}')">${open?'hide':'why?'}</button></td><td><input class="note" placeholder="optional" value="${esc(ov?.note||'')}" oninput="setNote('${k}',this.value)" ${ov?'':'disabled'}></td></tr>
+   ${open?`<tr class="tr"><td></td><td colspan="6"><ul>${d.f.map(x=>`<li class="${x.lvl}"><i>${esc(x.rule)}</i>${esc(x.msg)}</li>`).join('')}</ul></td></tr>`:''}`}).join('')}</tbody></table></div>
+  <div class="gf"><b>Needs human eyes (a text tool can't see photos):</b> main image is a colour swatch? (fine if the product is still identifiable) · several colours combined in one frame? (fine if they match what's declared) · secondary image shows a different variation? · any claim listed under “why?” is visible on the pack.</div></section>`}).join('')}`}
+function tg(k){OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()}
+function setOv(g,i,t){const k=g+':'+i;if(t===DATA[g].D[i].tag)delete OV[k];else OV[k]={tag:t,note:OV[k]?.note||''};render()}
+function toggleAllBrands(){
+ if(ALLB){ALLB.forEach(([k,prev,set])=>{if(OV[k]!==set)return;if(prev)OV[k]=prev;else delete OV[k]});ALLB=null}
+ else{ALLB=[];DATA.forEach((g,gi)=>g.P.forEach((_,i)=>{const k=gi+':'+i,set={tag:'SA',note:'All brands are different'};ALLB.push([k,OV[k],set]);OV[k]=set}))}
+ render()}
+function brandBar(){
+ const auto=DATA.every(g=>g.h==='All brands are different');
+ const msg=auto?'<b>All brands are different</b> — detected automatically. Every identifiable GTIN is tagged Stand Alone.':ALLB?'<b>All brands are different</b> — applied. GTINs are set to Stand Alone.':'Are all brands different? Mark every GTIN Stand Alone in one click.';
+ return `<div class="allb"><span>${msg}</span>${auto?'':`<button class="btn${ALLB?' g':''}" onclick="toggleAllBrands()">${ALLB?'Undo':'All brands are different'}</button>`}</div>`}
+function setNote(k,v){if(OV[k])OV[k].note=v}
+const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+function csv(){const r=[['File','Group','GTIN','Brand','Title','Engine verdict','Final verdict','Override note','Findings']];
+ DATA.forEach((g,gi)=>g.P.forEach((p,i)=>{const d=g.D[i],k=gi+':'+i;r.push([g.file,g.label,p.gtin,p.brand,p.title,LBL[d.tag],LBL[fin(gi,i)],OV[k]?.note||'',d.f.filter(x=>x.lvl!=='ok'&&x.lvl!=='info').map(x=>x.rule+': '+x.msg).join(' | ')])}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='variant-verdicts.csv';a.click()}
+function tsv(b){const t=DATA.flatMap((g,gi)=>g.P.map((p,i)=>p.gtin+'\t'+LBL[fin(gi,i)])).join('\n');const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy GTIN → tag',1400)};
+ (navigator.clipboard?navigator.clipboard.writeText(t).then(done,()=>{}):Promise.resolve()).catch(()=>{})}
+// ── demo export (same DOM shape as Wall-E)
+function demoHTML(){
+ const R=[
+ ['GTIN','100001','100002','100003','200001','200002','200003','300001','200004'],
+ ['Brand','Aster','Aster','Aster','Nova','Nova','Nova','Zed','Nova'],
+ ['Product Type','Shampoo','Shampoo','Conditioner','T-Shirt','T-Shirt','T-Shirt','Mug','T-Shirt'],
+ ['Product Name','Aster Volumizing Shampoo 12 oz Lavender','Aster Volumizing Shampoo 12 oz Citrus','Aster Hydrating Conditioner 12 oz Lavender','Nova Cotton Crew Neck T-Shirt Medium Red','Nova Cotton Crew Neck T-Shirt Large Blue','Nova Cotton Crew Neck T-Shirt Large Green','Zed Ceramic Coffee Mug Teal','Nova Cotton Crew Neck T-Shirt Black'],
+ ['Variant Attribute Names','scent','scent','scent','size','size','size','color','size'],
+ ['Scent','Lavender','Citrus','Lavender','','','','',''],['Size','','','','M','L','XL','','L'],['Color','','','','Red','Blue','Green','Teal','Black']];
+ const cell=x=>`<div>${x}</div>`,row=r=>`<div class="key-row">${r.map(cell).join('')}</div>`;
+ const im=['Aster shampoo lavender bottle','Aster shampoo citrus bottle','Aster conditioner bottle','Nova red tee','Nova blue tee','Nova green tee','Zed teal mug',''];
+ const sd=['Volumizing shampoo for fine hair.','Volumizing shampoo for fine hair.','Hydrating conditioner for dry hair.','100% cotton crew neck tee.','100% cotton crew neck tee.','100% cotton crew neck tee.','Glazed ceramic mug.','100% cotton crew neck tee.'];
+ return '<html><body>'+R.map(row).join('')+`<div class="key-row"><div>Main Image URL</div>${im.map(a=>a?`<div><img alt="${a}" src="https://i5.walmartimages.com/demo.jpg"></div>`:'<div></div>').join('')}</div>`+sd.map(s=>`<div class="gtin-description-cell">${s}</div>`).join('')+sd.map(s=>`<div class="gtin-description-cell">${s} Machine washable.</div>`).join('')+'</body></html>'}
+const dz=$('#dz');fi.onchange=e=>e.target.files.length&&run([...e.target.files]);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');const f=[...e.dataTransfer.files].filter(f=>/\.(html?|mhtml)$/i.test(f.name));f.length&&run(f)};
+</script></body></html>
