@@ -1,60 +1,97 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Variant Verdict — GTIN grouping desk</title>
+<meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1d2420;--mut:#6b716b;--line:#ded8c8;--V:#1f7a4d;--Vb:#dff0e5;--D:#a86a08;--Db:#faedcf;--S:#b3372e;--Sb:#f8dcd7;--N:#5e4aa8;--Nb:#e6e0f6;--acc:#1d2420;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
-:root:not([data-theme=light]){}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181a;--card:#1e2224;--ink:#ece8dc;--mut:#98a09a;--line:#33393b;--V:#5fd39a;--Vb:#173a29;--D:#f0b955;--Db:#40300f;--S:#f38b82;--Sb:#45201d;--N:#b6a6f2;--Nb:#2b2450;--acc:#ece8dc}}
-:root[data-theme=dark]{--bg:#15181a;--card:#1e2224;--ink:#ece8dc;--mut:#98a09a;--line:#33393b;--V:#5fd39a;--Vb:#173a29;--D:#f0b955;--Db:#40300f;--S:#f38b82;--Sb:#45201d;--N:#b6a6f2;--Nb:#2b2450;--acc:#ece8dc}
+:root{--bg:#eceff4;--surface:#fff;--surface2:#f5f7fa;--ink:#14202e;--mut:#4f5d75;--line:#cfd7e3;--line2:#e3e8ef;--link:#1a56d6;--focus:#2563eb;--accent:#14202e;--onaccent:#fff;
+--V:#0b7a4b;--Vb:#d9f2e5;--D:#8a4f00;--Db:#fcebc9;--S:#b3261e;--Sb:#fde0dd;--N:#5a3ec2;--Nb:#e8e2fb;
+--sh:0 1px 2px rgba(20,32,46,.06),0 6px 18px rgba(20,32,46,.06);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--f-body:'IBM Plex Sans','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,sans-serif;--f-head:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI Semibold','Segoe UI',system-ui,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d131a;--surface:#151e28;--surface2:#1b2733;--ink:#e8eef6;--mut:#a1b1c7;--line:#2e3d4f;--line2:#243241;--link:#8db1ff;--focus:#8db1ff;--accent:#e8eef6;--onaccent:#0d131a;--V:#5fdb9c;--Vb:#12382a;--D:#f4bf55;--Db:#3b2b0a;--S:#ff9088;--Sb:#411a17;--N:#bfb0ff;--Nb:#2a2152;--sh:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--bg:#0d131a;--surface:#151e28;--surface2:#1b2733;--ink:#e8eef6;--mut:#a1b1c7;--line:#2e3d4f;--line2:#243241;--link:#8db1ff;--focus:#8db1ff;--accent:#e8eef6;--onaccent:#0d131a;--V:#5fdb9c;--Vb:#12382a;--D:#f4bf55;--Db:#3b2b0a;--S:#ff9088;--Sb:#411a17;--N:#bfb0ff;--Nb:#2a2152;--sh:0 1px 2px rgba(0,0,0,.4)}
 *{box-sizing:border-box;margin:0;padding:0}:root{padding-top:var(--sat);padding-bottom:var(--sab)}html,body{background:var(--bg)}
-body{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);max-width:1120px;margin:0 auto;padding:22px 18px 60px}
-h1,h2,.serif{font-family:Georgia,'Iowan Old Style',serif;letter-spacing:-.01em}
-.mono{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:12px}
-header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px}
-h1{font-size:30px;line-height:1.1}h1 small{display:block;font:13px system-ui;color:var(--mut);margin-top:6px;letter-spacing:0;max-width:60ch}
+body{font:400 15px/1.55 var(--f-body);color:var(--ink);max-width:1180px;margin:0 auto;padding:22px 20px 72px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,select,input{font:inherit;color:inherit}
-.btn{border:1px solid var(--ink);background:var(--acc);color:var(--bg);padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:600}
-.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}.btn:hover{opacity:.85}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:18px}
-.lg{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:10px 12px}
-.lg b{display:block;font-family:Georgia,serif;font-size:15px}.lg span{color:var(--mut);font-size:12.5px}.lg em{display:block;font-style:normal;font-size:12.5px;margin-top:4px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--f-mono);font-size:13px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}
+.brand{display:flex;gap:14px;align-items:center}.brand svg{flex:none;width:44px;height:44px}
+h1{font:700 28px/1.1 var(--f-head);letter-spacing:-.01em}h1 small{display:block;font:400 14px/1.45 var(--f-body);color:var(--mut);margin-top:5px;letter-spacing:0;max-width:62ch}
+.btn{border:1.5px solid var(--accent);background:var(--accent);color:var(--onaccent);padding:8px 16px;min-height:40px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:background-color .12s,border-color .12s}
+.btn.g{background:var(--surface);color:var(--ink);border-color:var(--line)}.themebtn{display:inline-flex;align-items:center;gap:8px}.btn.g:hover{border-color:var(--ink);background:var(--surface2)}.btn:not(.g):hover{opacity:.88}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:20px}
+.lg{background:var(--surface);border:1px solid var(--line);border-left:6px solid;border-radius:10px;padding:12px 14px}
+.lg b{display:flex;align-items:center;font:600 17px var(--f-head)}.lg span.d{display:block;color:var(--mut);font-size:13.5px;margin-top:3px}.lg em{display:block;font-style:normal;font-size:13.5px;font-weight:500;margin-top:7px}
 .lg.V{border-left-color:var(--V)}.lg.D{border-left-color:var(--D)}.lg.S{border-left-color:var(--S)}.lg.N{border-left-color:var(--N)}
-#dz{border:2px dashed var(--line);border-radius:12px;padding:38px 18px;text-align:center;background:var(--card);cursor:pointer}
-#dz.on{border-color:var(--ink)}#dz h2{font-size:21px;margin-bottom:4px}#dz p{color:var(--mut)}#dz .btn{margin-top:14px}
-.health{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mut);margin:14px 0}.health b{color:var(--ink)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
-.tile.on{outline:2px solid var(--ink)}.tile .n{font:700 30px Georgia,serif;line-height:1}.tile .l{font-size:12.5px;color:var(--mut)}
-.tile.V .n{color:var(--V)}.tile.D .n{color:var(--D)}.tile.S .n{color:var(--S)}.tile.N .n{color:var(--N)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
-.gh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
-.gh h2{font-size:18px}.gh .sub{color:var(--mut);font-size:12.5px}.gh .act{font-size:13px;margin-top:4px}
-.head{display:inline-block;font:700 12px system-ui;padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.gl{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;font:700 12px/1 var(--f-body);margin-right:8px;background:var(--mut);color:var(--surface)}
+.V>.gl,.V>b>.gl,.pill.V .gl,.head.h-V .gl,.chip.same .gl,.lg.V .gl{background:var(--V)}
+.D>.gl,.pill.D .gl,.head.h-D .gl,.chip.part .gl,.lg.D .gl{background:var(--D)}
+.S>.gl,.pill.S .gl,.head.h-S .gl,.chip.diff .gl,.lg.S .gl{background:var(--S)}
+.N>.gl,.pill.N .gl,.head.h-N .gl,.lg.N .gl{background:var(--N)}
+#dz{border:2px dashed var(--line);border-radius:16px;padding:56px 20px;text-align:center;background:var(--surface);cursor:pointer;transition:border-color .12s,background-color .12s}
+#dz.on{border-color:var(--focus);background:var(--surface2)}#dz h2{font:700 26px var(--f-head);margin-bottom:6px}#dz p{color:var(--mut);max-width:54ch;margin:0 auto 20px}#dz .btn{margin:0 4px}
+.health{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mut);margin:0 0 14px}.health span{background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:4px 12px}.health b{color:var(--ink)}
+.dist{display:flex;gap:3px;height:14px;border-radius:99px;overflow:hidden;background:var(--line2);margin:0 0 16px}
+.dist span{display:block;min-width:6px}.dist .V{background:var(--V)}.dist .D{background:var(--D)}.dist .S{background:var(--S)}.dist .N{background:var(--N)}
+.dist.anim span{transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.cons,.allb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh)}
+.ch{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:10px}.ch b{font:600 17px var(--f-head)}.ch small{color:var(--mut);font-size:13px}.ch span{font-weight:600;font-size:14px}.cok{color:var(--V)}.cbad{color:var(--S)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
+.chip{border:1px solid var(--line2);border-left:5px solid var(--mut);border-radius:10px;padding:10px 12px;background:var(--surface2)}
+.chip .k{display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--mut)}.chip b{display:block;font:600 17px var(--f-head);margin:3px 0 2px;overflow-wrap:anywhere}.chip em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.chip.same{border-left-color:var(--V)}.chip.part{border-left-color:var(--D)}.chip.diff{border-left-color:var(--S)}
+.cn{font-size:12.5px;color:var(--mut);margin-top:10px}
+.allb{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-left:6px solid var(--S);font-size:14px}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);margin-bottom:10px}
+.seg,.acts{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 8px 5px 8px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer;transition:background-color .12s,border-color .12s}
+.pill.all{padding-left:14px}.pill:hover{border-color:var(--ink)}.pill .gl{margin-right:8px}
+.pill b{margin-left:9px;background:var(--surface2);border:1px solid var(--line2);border-radius:99px;padding:0 9px;font-variant-numeric:tabular-nums;font-size:13px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pill.on b{background:color-mix(in srgb,var(--bg) 20%,transparent);border-color:transparent;color:var(--bg)}
+.tip{font-size:13.5px;color:var(--mut);margin:0 0 14px}
+details.guide{margin-bottom:16px}details.guide summary,details.gf summary{cursor:pointer;font-weight:600;font-size:14px}details.guide .legend{margin:12px 0 0}
+.grp{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--mut);border-radius:12px;margin-bottom:20px;overflow:hidden;box-shadow:var(--sh)}
+.grp.V{border-left-color:var(--V)}.grp.D{border-left-color:var(--D)}.grp.S{border-left-color:var(--S)}.grp.N{border-left-color:var(--N)}
+.gh{padding:16px 18px 14px;border-bottom:1px solid var(--line2);display:flex;gap:12px 20px;justify-content:space-between;flex-wrap:wrap}
+.gh h2{font:600 20px/1.25 var(--f-head);overflow-wrap:anywhere}.gh .sub{color:var(--mut);font-size:13.5px;margin-top:4px}
+.gh .act{flex:0 1 320px;align-self:flex-start;background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:9px 12px;font-size:14px}
+.head{display:inline-flex;align-items:center;font:700 13.5px var(--f-body);padding:4px 13px 4px 5px;border-radius:99px;margin-bottom:9px}.head .gl{margin-right:7px}
 .h-V{background:var(--Vb);color:var(--V)}.h-D{background:var(--Db);color:var(--D)}.h-S{background:var(--Sb);color:var(--S)}.h-N{background:var(--Nb);color:var(--N)}
-.ox{overflow-x:auto}table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr.ov td{background:color-mix(in srgb,var(--D) 8%,transparent)}
-.ttl{max-width:340px;font-size:13px}.vals span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:0 4px 3px 0;font-size:12px}
-select.st{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-weight:700;background:var(--card)}
-select.V{color:var(--V)}select.D{color:var(--D)}select.S{color:var(--S)}select.N{color:var(--N)}
-.why{font-size:12px;background:none;border:none;color:var(--mut);cursor:pointer;text-decoration:underline}
-.tr td{background:var(--bg)}.tr ul{list-style:none}.tr li{padding:4px 0 4px 22px;position:relative;font-size:13px}
-.tr li:before{position:absolute;left:0;font-weight:700}.tr li.bad:before{content:'✕';color:var(--S)}.tr li.warn:before{content:'!';color:var(--D)}.tr li.ok:before{content:'✓';color:var(--V)}.tr li.info:before{content:'·';color:var(--mut)}
-.tr li i{font-style:normal;font-weight:700;margin-right:6px}.tag{font-size:11px;background:var(--Db);color:var(--D);padding:1px 6px;border-radius:4px;margin-left:6px}
-.gf{padding:12px 16px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line)}.gf b{color:var(--ink)}
-input.note{border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%;min-width:120px;background:var(--card);font-size:12px}
-.allb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--Sb);border:1px solid var(--S);border-radius:10px;padding:10px 14px;margin-bottom:12px}
-.err{background:var(--Sb);color:var(--S);padding:12px 14px;border-radius:8px;margin:12px 0}
-@media(max-width:640px){h1{font-size:24px}}
+.ox{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:820px}
+th{font-size:12.5px;font-weight:600;color:var(--mut);text-align:left;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:top}tbody tr:hover td{background:var(--surface2)}
+tr.rV>td:first-child{box-shadow:inset 4px 0 0 var(--V)}tr.rD>td:first-child{box-shadow:inset 4px 0 0 var(--D)}tr.rS>td:first-child{box-shadow:inset 4px 0 0 var(--S)}tr.rN>td:first-child{box-shadow:inset 4px 0 0 var(--N)}
+tr.ov td{background:color-mix(in srgb,var(--D) 9%,var(--surface))}td.n{color:var(--mut);font-variant-numeric:tabular-nums}
+.ttl{max-width:390px;font-weight:500;line-height:1.4}.lnk{font-size:12.5px;margin-left:6px;color:var(--link);white-space:nowrap}
+.gt{font-family:var(--f-mono);font-size:13px;font-weight:500;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:copy;transition:background-color .12s}.gt:hover{border-color:var(--ink)}.gt.ok{background:var(--Vb);color:var(--V);border-color:var(--V)}
+.vals span{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;margin:0 5px 5px 0;font-size:13px}
+select.st{border:1.5px solid;border-radius:8px;padding:6px 10px;min-height:38px;font-weight:700;font-size:14px;cursor:pointer}select.st option{background:var(--surface);color:var(--ink)}
+select.V{color:var(--V);background:var(--Vb)}select.D{color:var(--D);background:var(--Db)}select.S{color:var(--S);background:var(--Sb)}select.N{color:var(--N);background:var(--Nb)}
+.tag{display:block;width:max-content;font-size:12px;font-weight:600;background:var(--Db);color:var(--D);padding:1px 8px;border-radius:99px;margin-top:6px}
+.why{font-size:13.5px;background:none;border:none;color:var(--link);cursor:pointer;text-decoration:underline;padding:8px 4px;min-height:38px}
+.tr td{background:var(--surface2);padding:14px 18px 16px 18px}.tr ul{list-style:none}.tr li{padding:6px 0 6px 30px;position:relative;font-size:14px;line-height:1.45}
+.tr li:before{position:absolute;left:0;top:7px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--f-body);color:var(--surface)}
+.tr li.bad:before{content:'✕';background:var(--S)}.tr li.warn:before{content:'!';background:var(--D)}.tr li.ok:before{content:'✓';background:var(--V)}.tr li.info:before{content:'i';background:var(--mut)}
+.tr li i{font-style:normal;font-weight:700;margin-right:8px}
+details.gf{border-top:1px solid var(--line2);padding:11px 18px}details.gf p{color:var(--mut);font-size:13.5px;margin-top:6px;max-width:100ch}
+input.note{border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px;width:100%;min-width:150px;background:var(--surface);font-size:14px}input.note:disabled{opacity:.5;cursor:not-allowed}
+.err{background:var(--Sb);color:var(--S);border-left:5px solid var(--S);padding:14px 16px;border-radius:10px;margin:14px 0;font-weight:500}
+@media(max-width:640px){body{padding:14px 14px 56px}h1{font-size:23px}.brand svg{width:36px;height:36px}.bar{position:static}.gh .act{flex-basis:100%}#dz{padding:40px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Variant Verdict<small>Drop a Wall-E export. Every GTIN gets a verdict, the reasons behind it, and what to do next — with your override, in one place.</small></h1><button class="btn g" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='dark'?'light':(matchMedia('(prefers-color-scheme: dark)').matches&&!document.documentElement.dataset.theme?'light':'dark')">◐ Theme</button></header>
+<header><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11" fill="var(--accent)"/><rect x="11" y="9" width="18" height="18" rx="4" fill="none" stroke="var(--onaccent)" stroke-width="2.4" opacity=".55"/><rect x="15" y="17" width="18" height="18" rx="4" fill="var(--V)" stroke="var(--accent)" stroke-width="2"/><path d="M20 26.5l3.2 3.2 5.8-6.4" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Variant Verdict<small>Drop a Wall-E export. Every GTIN gets a verdict, the reason behind it, and the next step.</small></h1></div><button class="btn g themebtn" onclick="toggleTheme()" aria-label="Switch between light and dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>Theme</button></header>
 <div class="legend">
-<div class="lg V"><b>Variant</b><span>Same product, differs only on the declared attribute.</span><em>→ Keep grouped.</em></div>
-<div class="lg D"><b>Variant · Data Not Available</b><span>Looks like a variant, but the proof is missing or contradicted.</span><em>→ Fix / enrich the attribute.</em></div>
-<div class="lg S"><b>Stand Alone</b><span>Different brand, material, function, title — or nothing to compare to.</span><em>→ Take out of the group.</em></div>
-<div class="lg N"><b>Not Sure</b><span>Can't tell what the product is (no images, unreadable, mixed content).</span><em>→ Get data first.</em></div></div>
-<div id="up"><div id="dz"><h2>Drop WALLE .html / .mhtml files</h2><p>Multiple files welcome. Everything is processed in your browser — nothing is uploaded.</p><input type="file" id="fi" accept=".html,.htm,.mhtml" multiple hidden><button class="btn" onclick="fi.click()">Choose files</button> <button class="btn g" onclick="run([{name:'demo-export.html',text:demoHTML()}])">Try demo data</button></div></div>
+<div class="lg V"><b><span class="gl">✓</span>Variant</b><span class="d">Same product, differs only on the declared attribute.</span><em>Next step: keep grouped.</em></div>
+<div class="lg D"><b><span class="gl">!</span>Variant · Data Not Available</b><span class="d">Looks like a variant, but the proof is missing or contradicted.</span><em>Next step: fix or enrich the attribute.</em></div>
+<div class="lg S"><b><span class="gl">✕</span>Stand Alone</b><span class="d">Different brand, material, function or title, or nothing to compare to.</span><em>Next step: take out of the group.</em></div>
+<div class="lg N"><b><span class="gl">?</span>Not Sure</b><span class="d">Can't tell what the product is (no images, unreadable, mixed content).</span><em>Next step: get data first.</em></div></div>
+<div id="up"><div id="dz"><h2>Drop Wall-E exports here</h2><p>HTML or MHTML files, as many as you like. Everything runs in your browser and nothing is uploaded.</p><input type="file" id="fi" accept=".html,.htm,.mhtml" multiple hidden><button class="btn" onclick="fi.click()">Choose files</button> <button class="btn g" onclick="run([{name:'demo-export.html',text:demoHTML()}])">Try demo data</button></div></div>
 <div id="out"></div>
 <script>
 const SLOTS={"Haircare — Product Type":[["Shampoo","shampoo|shampo"],["Conditioner","conditioner|conditioning rinse"],["Shampoo + Conditioner","2-in-1|2 in 1|shampoo and conditioner|shampoo & conditioner"],["Hair Mask / Treatment","hair mask|hair treatment|deep conditioner|hair pack"],["Hair Serum / Oil","hair serum|hair oil|argan oil|hair elixir|hair drops"],["Hair Colour / Dye","hair color|hair colour|hair dye|hair tint|root cover"],["Dry Shampoo","dry shampoo"],["Leave-In Conditioner","leave-in|leave in conditioner"],["Hair Styling","hair gel|hair wax|pomade|hair spray|hairspray|hair mousse|styling cream|hair clay|hair paste"],["Hair Growth / Scalp","hair growth|scalp serum|scalp treatment|hair loss|anti-hair loss|regrowth"]],"Haircare — Hair Benefit":[["Moisturising / Hydrating","moistur|hydrat|dry hair|moisture"],["Volumising","volumis|volumiz|volume|volum|thickening|thin hair"],["Strengthening / Repair","strengthen|repair|damaged|breakage|keratin|bond repair|reconstruct"],["Smoothing / Frizz","smooth|frizz|anti-frizz|de-frizz|sleek"],["Colour Protection","colour protect|color protect|colour safe|color safe|colour treated|color treated|coloured hair|colored hair"],["Clarifying / Cleansing","clarif|deep clean|buildup|detox"],["Shine / Gloss","shin|gloss|glossy|luminous|radiant hair"],["Curl / Wave","curl|curly|wave|wavy|coil|coily|natural hair|afro"],["Anti-Dandruff / Scalp","dandruff|anti-dandruff|scalp|flake|itch"],["Lengthening / Growth","length|long hair|growth stimulat|thinning"]],"Skincare — Product Type":[["Cleanser / Face Wash","face wash|facial cleanser|face cleanser|cleansing gel|cleansing foam|foaming cleanser|micellar"],["Toner","toner|face toner|facial toner|essence|mist"],["Serum","serum|face serum|facial serum"],["Moisturiser / Cream","moisturiser|moisturizer|face cream|facial cream|face lotion|day cream|night cream|face moistur"],["Eye Cream","eye cream|eye gel|eye serum|eye contour|under-eye"],["Sunscreen / SPF","sunscreen|sun cream|spf|sunblock|sun protect"],["Face Mask","face mask|sheet mask|clay mask|peel-off mask|mud mask|overnight mask"],["Exfoliator / Scrub","exfoliat|scrub|peel|aha|bha|glycolic|salicylic|lactic acid"],["Body Lotion / Cream","body lotion|body cream|body moistur|body butter|body milk|body oil"],["Lip Balm / Treatment","lip balm|lip butter|lip treatment|lip mask|lip serum"],["Spot Treatment / Acne","spot treat|acne treat|pimple patch|blemish|acne gel|anti-acne|spot gel"],["Retinol / Anti-Age","retinol|retinoid|anti-age|anti-wrinkle|firming|lifting serum"]],"Skincare — Skin Concern":[["Oily / Acne-Prone","oily skin|acne|breakout|pore|mattif|sebum|blemish|acne-prone"],["Dry / Dehydrated","dry skin|dehydrat|intense moist|very dry|flaky skin"],["Sensitive","sensitive skin|gentle|fragrance.free|hypoallergenic|calming"],["Anti-Ageing","anti-age|anti-aging|anti-ageing|wrinkle|fine line|firming|lifting|collagen"],["Brightening / Glow","brighten|glow|radiance|vitamin c|niacinamide|dark spot|pigment|even tone"],["Soothing / Redness","sooth|redness|rosacea|calm|centella|cica|irritat"]],"Oral Care — Product Type":[["Toothpaste","toothpaste|tooth paste|dentifrice"],["Mouthwash / Rinse","mouthwash|mouth rinse|oral rinse|mouth wash"],["Toothbrush","toothbrush|tooth brush"],["Teeth Whitening","teeth whiten|tooth whiten|whitening strip|whitening pen|whitening gel"],["Dental Floss / Picks","dental floss|floss pick|interdental|water flosser"],["Denture Care","denture|dental plate"]],"Body Care — Product Type":[["Body Wash / Shower Gel","body wash|shower gel|shower cream|bath gel"],["Bar Soap","bar soap|soap bar|bath soap|bathing bar"],["Hand Wash","hand wash|hand soap|hand cleanser|handwash"],["Hand Cream / Lotion","hand cream|hand lotion|hand moistur|hand balm"],["Deodorant / Antiperspirant","deodorant|antiperspirant|deo|body odour"],["Body Scrub","body scrub|exfoliating scrub|sugar scrub|salt scrub"],["Bubble Bath / Bath Soak","bubble bath|bath soak|bath salt|bath bomb|bath oil"],["Foot Cream / Lotion","foot cream|foot lotion|foot balm|heel cream|foot care"],["Talcum / Body Powder","talcum|talc|body powder|dusting powder"]],"Fragrance — Format":[["Eau de Parfum","eau de parfum|edp"],["Eau de Toilette","eau de toilette|edt"],["Eau de Cologne","eau de cologne|edc"],["Body Spray","body spray|body mist|body splash"],["Perfume Oil","perfume oil|fragrance oil|attar|oud oil"],["Solid Perfume","solid perfume|perfume balm"]],"Fragrance — Gender Target":[["For Men","for men|men's|pour homme|for him|masculine"],["For Women","for women|women's|pour femme|for her|feminine"],["Unisex","unisex|gender neutral|for all"]],"Medicine — Condition Treated":[["Pain Relief","pain relief|painkiller|analgesic|headache|migraine|back pain|muscle pain"],["Cold & Flu","cold|flu|cough|sore throat|congestion|decongestant|runny nose|nasal"],["Allergy","allergy|antihistamine|hayfever|hay fever|allergic"],["Digestive / Antacid","indigestion|antacid|heartburn|acid reflux|bloating|laxative|constipation|diarrhea|diarrhoea|ibs"],["Sleep Aid","sleep aid|sleep tablet|melatonin|sleep supplement|insomnia"],["Vitamin / Supplement","vitamin|multivitamin|mineral|zinc|iron|calcium|omega|fish oil|probiotic"],["Skin Condition","eczema|psoriasis|rash|itch|antifungal|fungal|athletes foot|tinea"],["Eye Care","eye drop|eye wash|dry eye|conjunctiv|eye care"],["First Aid","bandage|plaster|antiseptic|wound|dressing|burn cream"],["Weight Management","weight loss|fat burner|appetite suppress|diet pill|slimming"]],"Medicine — Age Target":[["Children's / Kids","children's|childrens|for kids|kids formula|kids vitamin|junior formula|toddler formula|gummies for kids"],["Infant","infant|baby formula|newborn"],["Adult","adult formula|for adults|adult vitamin|adult multivitamin|adult"],["Senior / 50+","senior formula|for seniors|50+|60+|mature adult"]],"Baby — Product Type":[["Baby Shampoo","baby shampoo|infant shampoo"],["Baby Wash / Soap","baby wash|baby soap|baby cleanser|baby bath"],["Baby Lotion / Cream","baby lotion|baby cream|baby moistur|baby oil|baby balm"],["Nappy / Diaper Cream","nappy cream|diaper cream|nappy rash|diaper rash|barrier cream|bum cream"],["Baby Wipes","baby wipe|wet wipe|infant wipe"],["Baby Food / Formula","baby food|baby formula|infant formula|baby cereal|puree|baby pouche"],["Baby Powder","baby powder|talc"],["Nappy / Diaper","nappy|diaper|pull-up|pull up nappy"]]};
+const GL={VARIANT:'✓',VDNA:'!',SA:'✕',NSBD:'?'},GLC={V:'✓',D:'!',S:'✕',N:'?'},CG={same:'✓',part:'!',diff:'✕',none:'–',na:'–'};
+const LEG=document.querySelector('.legend').innerHTML;
+try{const t=localStorage.getItem('vv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+function toggleTheme(){const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('vv-theme',n)}catch(e){}}
+function cp(b){const t=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),900)},()=>{})}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lc=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 const ND=new Set(['other','multicolor','n/a','-','','various','assorted','multi','multiple']),nd=v=>!v||ND.has(lc(v));
@@ -69,7 +106,16 @@ const uConf=(a,b)=>Object.keys(a).filter(k=>b[k]&&b[k]!==a[k]);
 const MATS=['faux leather','faux fur','terry cloth','genuine leather','cotton','linen','silk','wool','cashmere','leather','suede','hemp','jute','bamboo','polyester','nylon','rayon','viscose','acrylic','spandex','elastane','lycra','modal','microfiber','polypropylene','denim','satin','velvet','chiffon','fleece','canvas','corduroy','tweed','jersey','lace','mesh','flannel','sherpa','twill'];
 const mats=t=>{t=lc(t);const f=MATS.filter(m=>new RegExp('\\b'+m.replace(/ /g,'\\s+')+'\\b').test(t));return f.filter(m=>!f.some(o=>o!==m&&o.includes(m)))};
 const kw=(list,t)=>list.filter(m=>new RegExp('\\b'+m.replace(/ /g,'[\\s-]*')+'\\b','i').test(t));
-const NECK=['crew neck','round neck','halter neck','v neck'],FIT=['loose fit','relaxed fit','slim fit'];
+const NECK=['crew neck','round neck','halter neck','v neck','polo neck','turtle neck','mock neck','scoop neck','boat neck','henley'],FIT=['loose fit','relaxed fit','slim fit','regular fit','oversized fit','skinny fit','straight fit','tapered fit','athletic fit','classic fit'];
+// Long Description is bulk text: only a value written right after a label ("Material: cotton", "Fit: slim", "Neck: crew") counts
+const LBLRE=/\b(material|fabric|composition|fit(?:\s*type)?|neck(?:line|\s*style|\s*type)?)\s*[:\-–]\s*([^.;|•]{1,60})/gi;
+const MW=new Set([...MATS.flatMap(m=>m.split(' ')),'blend','blended','mix','and','with','fabric','knit','knitted','woven','stretch','pure','organic','combed','soft','of','or']);
+const ldLab=(t,only)=>{const o=[];for(const m of (t||'').matchAll(LBLRE)){const k=lc(m[1]);if(only==='mat'&&/^(fit|neck)/.test(k)||only==='fn'&&!/^(fit|neck)/.test(k))continue;let tk=m[2].trim().split(/\s+/);const cut=tk.findIndex(w=>/:$/.test(w));if(cut>=0)tk=tk.slice(0,cut);
+ if(/^(fit|neck)/.test(k))tk=tk.slice(0,3);else{const out=[];for(const w of tk){const x=lc(w).replace(/[^a-z0-9%&+\/-]/g,'');if(/^[\d%&+\/-]+$/.test(x)||MW.has(x)||MW.has(x.replace(/s$/,'')))out.push(w);else break}tk=out}
+ const v=tk.join(' ').trim();if(!v)continue;o.push(/^fit/.test(k)?v+(/fit/i.test(v)?'':' fit'):/^neck/.test(k)?v+(/neck|collar/i.test(v)?'':' neck'):v)}return o.join(' ; ')};
+const baseML=p=>[p.title,p.sd,ldLab(p.ld,'fn')].filter(Boolean).join(' ; ');
+// material: name + short description first; the long description (labelled value only) is used just when those name no material
+const matTxt=p=>{const t=[p.title,p.sd].filter(Boolean).join(' ; ');return mats(t).length?t:ldLab(p.ld,'mat')}; // title + short description + labelled long-description values
 const HINTS=[['plush toy',/\bplush(es)?\b|stuffed (animal|toy)|teddy/],['footwear',/\bshoes?\b|sneaker|\bboots?\b|sandals?\b|slippers?\b/],['apparel',/\bshirt|\bpants?\b|\bdress(es)?\b|jacket|sweater|hoodie|jeans|skirt|blouse/],['fragrance / laundry',/\bscent\b|fragrance|perfume|cologne|laundry|detergent/],['electronics',/printer|cartridge|\bink\b|toner|laptop|smartphone|\bcamera\b|\bmonitor\b/],['home decor',/\brug\b|carpet|curtain|pillow|blanket|bedding/],['supplement / medicine',/vitamin|supplement|capsule|medicine/],['food',/snack|candy|chocolate|beverage|juice|soda|coffee|cereal|cookie|\bfood\b/],['bag',/handbag|backpack|luggage|suitcase|tote bag|\bpurse\b/],['jewelry',/necklace|bracelet|earring|jewel|pendant/],['personal care',/shampoo|conditioner|body wash|lotion|skincare|moisturi[sz]er/]];
 const hint=t=>{t=lc(t);return (HINTS.find(([,r])=>r.test(t))||[])[0]||null};
 const CLAIM=/(gluten[\s-]?free|sugar[\s-]?free|fat[\s-]?free|non[\s-]?gmo|gmo[\s-]?free|dairy[\s-]?free|nut[\s-]?free|organic|vegan)/gi;
@@ -104,16 +150,16 @@ function parse(html){
 const nb=b=>{b=(b||'').trim();const p=b.split(/[|/;]+/).map(s=>s.trim()).filter(Boolean);return p.length>1&&new Set(p.map(lc)).size===1?p[0]:b};
 const base=p=>[p.title,p.sd,p.ld].filter(Boolean).join(' ');
 const sub=(a,b)=>a.every(x=>b.includes(x)),compat=(a,b)=>!a.length||!b.length||sub(a,b)||sub(b,a);
-const sigOf=(p,ex)=>{if(ex)return '';const m=mats(base(p));return m.length?[...m].sort().join(', '):''};
+const sigOf=(p,ex)=>{if(ex)return '';const m=mats(matTxt(p));return m.length?[...m].sort().join(', '):''};
 // ── category by VOTE across the whole group (original looked only at GTIN #1)
 const CATS=[['clothing',/shirt|pant|dress|jacket|shoe|clothing|apparel|sock|sweater|hoodie|jeans|\btee\b/],['book',/\bbooks?\b|novel|paperback|hardcover|textbook/],['fragrance',/scent|fragrance|laundry|detergent|perfume|cologne|shampoo|conditioner/],['medicine',/medicine|vitamin|supplement|tablet|capsule/],['food',/snack|candy|chocolate|beverage|drink|juice|coffee|tea\b|sauce|spice|cereal|cookie|food/],['furniture',/table|chair|sofa|couch|furniture|desk\b|dresser|bench|shelv|cabinet/]];
 function catOf(P){const c={};P.forEach(p=>{const t=lc(p.type+' '+p.title);const h=CATS.find(([,r])=>r.test(t));const k=h?h[0]:'generic';c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]}
 // ── STEP 1: split the file into candidate groups (brand → neck → fit → material → function)
 function cluster(P){
  const ex=['fragrance','food','medicine','book'].includes(catOf(P)),app=catOf(P)==='clothing';
- const ms=P.map(p=>ex?[]:mats(base(p)).sort());
+ const ms=P.map(p=>ex?[]:mats(matTxt(p)).sort());
  const B=new Map();
- P.forEach((p,i)=>{const b=nb(p.brand),bk=(b&&!nd(b)?lc(b):'(no brand)');const t=base(p);
+ P.forEach((p,i)=>{const b=nb(p.brand),bk=(b&&!nd(b)?lc(b):'(no brand)');const t=baseML(p);
   const k=[bk,app?kw(NECK,t).sort().join(','):'',app?kw(FIT,t).sort().join(','):''].join('‖');
   if(!B.has(k))B.set(k,{P:[],M:[],brand:b||'(no brand)',neck:app?kw(NECK,t).join(','):'',fit:app?kw(FIT,t).join(','):'',mg:[]});
   const bk2=B.get(k);
@@ -138,7 +184,7 @@ function analyze(P){
  const sig=P.map(p=>sigOf(p,ex)),cnt={};sig.filter(Boolean).forEach(s=>cnt[s]=(cnt[s]||0)+1);
  const domMat=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'',matOn=sig.filter(Boolean).length>=2;
  const comp=t=>[...lc(t).matchAll(/(\d{1,3})\s*%\s*([a-z]+(?: [a-z]+)?)/g)].map(m=>({pct:+m[1],mat:m[2]})).filter(x=>MATS.some(k=>x.mat.includes(k)));
- const blendOK=(s,p)=>{if(s===domMat||compat(s.split(', '),domMat.split(', ')))return true;const c=comp(base(p)),dp=domMat.split(', ')[0];if(c.length){const m=[...c].sort((a,b)=>b.pct-a.pct)[0];return m.mat.includes(dp)&&100-m.pct<=15}return s.split(', ').length===1&&s===dp};
+ const blendOK=(s,p)=>{if(s===domMat||compat(s.split(', '),domMat.split(', ')))return true;const c=comp(matTxt(p)),dp=domMat.split(', ')[0];if(c.length){const m=[...c].sort((a,b)=>b.pct-a.pct)[0];return m.mat.includes(dp)&&100-m.pct<=15}return s.split(', ').length===1&&s===dp};
  const rowOf=(p,a)=>{const k=Object.keys(p.rows).find(l=>norm(l)===norm(a));return k?p.rows[k]:''};
  const vv=(p,a,i)=>{const r=/^(material|fabric)$/.test(a)?sig[i]:rowOf(p,a)||a==='color'||a==='colour'?p.color||p.actualColor:a==='size'?p.size:a==='scent'?p.scent:/^flavou?r$/.test(a)?p.flavor:/^(material|fabric)$/.test(a)?sig[i]:/ink/.test(a)?p.inkColor:/multipack|number_of_pieces/.test(a)?p.multipack||p.cpp:/count/.test(a)?p.cpp:/^(pattern|theme)$/.test(a)?p.pattern:'';return r||''};
  const VA=P.map((p,i)=>{const vals={};p.van.forEach(a=>vals[a]=vv(p,a,i));const v=Object.values(vals);return{vals,has:p.van.length>0,allBad:p.van.length>0&&v.every(nd),good:v.some(x=>!nd(x))}});
@@ -168,7 +214,7 @@ function analyze(P){
   if(bset.length&&(!brands[i]||nd(brands[i])||lc(brands[i])!==bset[0]))add('SA','bad','Brand',`Brand "${brands[i]||'blank'}" ≠ group brand "${bset[0]}".`);
   else if(!bset.length)add(null,'warn','Brand','Brand is blank for every GTIN — verify brand before trusting this grouping.');
   else add(null,'ok','Brand','Matches group brand "'+bset[0]+'".');
-  const selfMix=n===1&&sig[i]&&sig[i].includes(', ')&&(comp(all).length<2||comp(all).sort((a,b)=>b.pct-a.pct).slice(1).reduce((s,x)=>s+x.pct,0)>15);
+  const selfMix=n===1&&sig[i]&&sig[i].includes(', ')&&(comp(matTxt(p)).length<2||comp(matTxt(p)).sort((a,b)=>b.pct-a.pct).slice(1).reduce((s,x)=>s+x.pct,0)>15);
   const matAxis=p.van.some(a=>/^(material|fabric)$/.test(a));
   if(matOn&&!matAxis&&sig[i]&&!blendOK(sig[i],p))add('SA','bad','Material',`Base data says "${sig[i]}" vs group "${domMat}" (more than a 15% blend gap).`);
   else if(matOn&&!sig[i]&&Object.keys(cnt).length>1)add('SA','bad','Material','No material stated while the group already has 2+ different materials — can\'t tell which it belongs to.');
@@ -209,30 +255,55 @@ function allBrands(P){
   return{tag:d.tag==='NSBD'?'NSBD':'SA',f,held:false,root:false}});
  const c={VARIANT:0,VDNA:0,SA:0,NSBD:0};D.forEach(d=>c[d.tag]++);
  return{cat:catOf(P),D,c,h:'All brands are different',cls:'S',act:c.NSBD?'Tag Stand Alone. The Not Sure GTINs still need data first.':'Tag every GTIN Stand Alone.',sim:[]}}
+// ── header summary: is brand / material / fit / neck the same in every GTIN of a file?
+const cap=v=>v.replace(/\b\w/g,c=>c.toUpperCase());
+function consist(P){
+ const cat=catOf(P),n=P.length,clo=cat==='clothing',exM=['fragrance','food','medicine','book'].includes(cat);
+ const mk=(name,vals,opt)=>{
+  const have=vals.map((v,i)=>[v,i]).filter(x=>x[0]);
+  if(!have.length)return opt?null:{name,st:'none',txt:'Not stated in any GTIN',dec:'Nothing to compare.'};
+  const m=new Map();have.forEach(([v,i])=>{const k=lc(v);if(!m.has(k))m.set(k,{v:cap(v),g:[]});m.get(k).g.push(P[i].gtin)});
+  if(m.size===1){const e=[...m.values()][0];
+   return have.length===n?{name,st:'same',val:e.v,txt:e.v,dec:`Same in all ${n} GTINs — not a separator.`}
+    :{name,st:'part',val:e.v,txt:e.v,dec:`Found in ${have.length} of ${n}; ${n-have.length} not stated — verify those.`}}
+  const es=[...m.values()].sort((a,b)=>b.g.length-a.g.length);return{name,st:'diff',txt:es.map(e=>`${e.v} (${e.g.length})`).join(' · '),dec:'Different — split these GTINs apart. '+es.slice(1).map(e=>`${e.v}: ${e.g.slice(0,4).join(', ')}${e.g.length>4?'…':''}`).join('; ')}};
+ const it=[mk('Brand',P.map(p=>{const b=nb(p.brand);return nd(b)?'':b}))];
+ if(!exM)it.push(mk('Material',P.map(p=>sigOf(p,false)),false));
+ it.push(mk('Clothing fit',P.map(p=>kw(FIT,baseML(p)).sort().join(', ')),!clo));
+ it.push(mk('Neck',P.map(p=>kw(NECK,baseML(p)).sort().join(', ')),!clo));
+ return it.filter(Boolean)}
+function sumBar(){
+ if(!FSUM.length)return '';
+ return FSUM.map(f=>{const bad=f.items.filter(x=>x.st==='diff').map(x=>x.name),same=f.items.filter(x=>x.st==='same');
+  const head=bad.length?`Differs on ${bad.join(', ')} — see the split groups below.`:same.length?`Base data agrees on ${same.map(x=>x.name.toLowerCase()).join(', ')}.`:'Nothing to compare yet.';
+  return `<div class="cons"><div class="ch"><b>Consistency check</b><small>${esc(f.file)}, ${f.n} GTIN${f.n>1?'s':''}</small><span class="${bad.length?'cbad':'cok'}">${esc(head)}</span></div><div class="chips">${f.items.map(x=>`<div class="chip ${x.st}"><span class="k"><span class="gl">${CG[x.st]}</span>${esc(x.name)}</span><b>${esc(x.txt)}</b><em>${esc(x.dec)}</em></div>`).join('')}</div><div class="cn">Material is read from the product name and short description first. The long description is used only when those name no material, and only where a label gives the value (e.g. “Material: cotton”). Fit and neck also use labelled long-description values.</div></div>`}).join('')}
 // ── STATE + RENDER
-let ALLB=null,DATA=[],OV={},OPEN=new Set(),FILT='ALL',HEALTH=[];
+let FRESH=false,ALLB=null,FSUM=[],DATA=[],OV={},OPEN=new Set(),FILT='ALL',HEALTH=[];
 const fin=(g,i)=>OV[g+':'+i]?.tag||DATA[g].D[i].tag;
-async function run(files){$('#up').style.display='none';DATA=[];OV={};ALLB=null;HEALTH=[];
+async function run(files){$('#up').style.display='none';$('.legend').style.display='none';FRESH=true;DATA=[];OV={};ALLB=null;FSUM=[];HEALTH=[];
  for(const f of files){const txt=typeof f.text==='function'?await f.text():f.text;const r=parse(txt);HEALTH.push({name:f.name,...r.health});
-  if(!r.P.length)continue;if(allDiff(r.P)){DATA.push({file:f.name,label:'Brands: '+r.P.map(p=>nb(p.brand)).join(', '),split:false,P:r.P,...allBrands(r.P)});continue}cluster(r.P).forEach(c=>{const a=analyze(c.P);DATA.push({file:f.name,label:c.label,split:c.split,P:c.P,...a})})}
+  if(!r.P.length)continue;FSUM.push({file:f.name,n:r.P.length,items:consist(r.P)});if(allDiff(r.P)){DATA.push({file:f.name,label:'Brands: '+r.P.map(p=>nb(p.brand)).join(', '),split:false,P:r.P,...allBrands(r.P)});continue}cluster(r.P).forEach(c=>{const a=analyze(c.P);DATA.push({file:f.name,label:c.label,split:c.split,P:c.P,...a})})}
  render()}
 function vals(p){const dv=p.van.map(a=>{const k=Object.keys(p.rows).find(l=>norm(l)===norm(a));return[k||a,k?p.rows[k]:'']}).filter(x=>x[1]);if(dv.length)return dv.map(x=>`<span>${esc(x[0])}: ${esc(x[1])}</span>`).join('')+(p.actualColor&&!dv.some(x=>x[1]===p.actualColor)?`<span>Actual Color: ${esc(p.actualColor)}</span>`:'');return [['Color',p.color||p.actualColor],['Size',p.size],['Scent',p.scent],['Flavor',p.flavor],['Ink',p.inkColor],['Pack',p.multipack||p.cpp],['Pattern',p.pattern]].filter(x=>x[1]).map(x=>`<span>${x[0]}: ${esc(x[1])}</span>`).join('')||'<span style="color:var(--mut)">—</span>'}
 function render(){
  const o=$('#out');if(!DATA.length){o.innerHTML='<div class="err">No GTIN columns were found. This tool reads Wall-E exports (rows containing “key-row” with one cell per GTIN). Check that you exported the comparison view as HTML.</div><button class="btn" onclick="location.reload()">Start over</button>';return}
  const cnt={VARIANT:0,VDNA:0,SA:0,NSBD:0};let tot=0;DATA.forEach((g,gi)=>g.P.forEach((_,i)=>{cnt[fin(gi,i)]++;tot++}));
  const ovn=Object.keys(OV).length;
- o.innerHTML=`<div class="health">${HEALTH.map(h=>`<span><b>${esc(h.name)}</b>: ${h.n} GTINs · ${h.found} attribute rows read${h.missing.length?` · <b style="color:var(--S)">missing rows: ${h.missing.join(', ')}</b>`:''}${h.desc?'':' · no descriptions found'} · ${h.imgs} with image</span>`).join('')}</div>
+ o.innerHTML=`<div class="health">${HEALTH.map(h=>`<span><b>${esc(h.name)}</b>: ${h.n} GTINs, ${h.found} attribute rows read${h.missing.length?`, <b style="color:var(--S)">missing rows: ${h.missing.join(', ')}</b>`:''}${h.desc?'':', no descriptions found'}, ${h.imgs} with image</span>`).join('')}</div>
+<div class="dist${FRESH?' anim':''}" role="img" aria-label="Verdict share: ${['VARIANT','VDNA','SA','NSBD'].map(k=>cnt[k]+' '+LBL[k]).join(', ')}">${['VARIANT','VDNA','SA','NSBD'].map(k=>cnt[k]?`<span class="${CL[k]}" style="flex:${cnt[k]}"></span>`:'').join('')}</div>
+ ${sumBar()}
  ${brandBar()}
- <div class="tiles">${['ALL','VARIANT','VDNA','SA','NSBD'].map(k=>`<button class="tile ${CL[k]||''} ${FILT===k?'on':''}" onclick="FILT='${k}';render()"><div class="n">${k==='ALL'?tot:cnt[k]}</div><div class="l">${k==='ALL'?'All GTINs · '+DATA.length+' groups':LBL[k]}</div></button>`).join('')}</div>
- <div class="bar"><button class="btn" onclick="csv()">Download CSV</button><button class="btn g" onclick="tsv(this)">Copy GTIN → tag</button><button class="btn g" onclick="location.reload()">New files</button><span style="align-self:center;color:var(--mut);font-size:12.5px">${ovn?ovn+' manual override'+(ovn>1?'s':''):'Tip: change any tag with the dropdown — your call wins and is exported with a note.'}</span></div>
+ <div class="bar"><div class="seg" role="group" aria-label="Filter by verdict">${['ALL','VARIANT','VDNA','SA','NSBD'].map(k=>`<button class="pill ${k==='ALL'?'all':CL[k]} ${FILT===k?'on':''}" aria-pressed="${FILT===k}" onclick="FILT='${k}';render()">${k==='ALL'?'':`<span class="gl">${GL[k]}</span>`}${k==='ALL'?'All GTINs':LBL[k]}<b>${k==='ALL'?tot:cnt[k]}</b></button>`).join('')}</div><div class="acts"><button class="btn" onclick="csv()">Download CSV</button><button class="btn g" onclick="tsv(this)">Copy GTIN and verdict</button><button class="btn g" onclick="location.reload()">New files</button></div></div>
+ <p class="tip">${tot} GTINs in ${DATA.length} group${DATA.length>1?'s':''}. ${ovn?ovn+' manual override'+(ovn>1?'s':'')+' so far.':'Change any verdict with its dropdown. Your choice wins and is exported with a note.'}</p>
+ <details class="guide"><summary>What the verdicts mean</summary><div class="legend">${LEG}</div></details>
  ${DATA.map((g,gi)=>{const rows=g.P.map((p,i)=>({p,i,t:fin(gi,i)})).filter(r=>FILT==='ALL'||r.t===FILT);if(!rows.length)return '';
-  return `<section class="grp"><div class="gh"><div><span class="head h-${g.cls}">${esc(g.h)}</span><h2>${esc(g.label)}</h2><div class="sub">${esc(g.file)} · ${g.P.length} GTIN${g.P.length>1?'s':''} · category: ${g.cat}${g.split?' · <b>auto-split from a larger table</b>':''}</div><div class="act">→ ${esc(g.act)}</div></div></div>
+  return `<section class="grp ${g.cls}"><div class="gh"><div><span class="head h-${g.cls}"><span class="gl">${GLC[g.cls]}</span>${esc(g.h)}</span><h2>${esc(g.label)}</h2><div class="sub">${esc(g.file)}, ${g.P.length} GTIN${g.P.length>1?'s':''}, category: ${g.cat}${g.split?' (auto-split from a larger table)':''}</div></div><div class="act"><b>Next step:</b> ${esc(g.act)}</div></div>
   <div class="ox"><table><thead><tr><th>#</th><th>GTIN</th><th>Title</th><th>Variant values</th><th>Verdict</th><th>Why</th><th>Your note</th></tr></thead><tbody>${rows.map(({p,i,t})=>{const d=g.D[i],k=gi+':'+i,ov=OV[k],open=OPEN.has(k);
-   return `<tr class="${ov?'ov':''}"><td>${p.i}</td><td class="mono">${esc(p.gtin)}</td><td class="ttl">${esc(p.title||'—')}${p.mSrc?` <a class="mono" href="${esc(p.mSrc)}" target="_blank" rel="noopener">img↗</a>`:''}</td><td class="vals">${vals(p)}</td>
-   <td><select class="st ${CL[t]}" onchange="setOv(${gi},${i},this.value)">${Object.keys(LBL).map(x=>`<option value="${x}" ${x===t?'selected':''}>${LBL[x]}</option>`).join('')}</select>${ov?'<span class="tag">overridden</span>':d.root?'<span class="tag" style="background:var(--Sb);color:var(--S)">root cause</span>':d.held?'<span class="tag">held</span>':''}</td>
-   <td><button class="why" onclick="tg('${k}')">${open?'hide':'why?'}</button></td><td><input class="note" placeholder="optional" value="${esc(ov?.note||'')}" oninput="setNote('${k}',this.value)" ${ov?'':'disabled'}></td></tr>
+   return `<tr class="r${CL[t]} ${ov?'ov':''}"><td class="n">${p.i}</td><td><button class="gt" title="Click to copy GTIN" onclick="cp(this)">${esc(p.gtin)}</button></td><td class="ttl">${esc(p.title||'—')}${p.mSrc?` <a class="lnk" href="${esc(p.mSrc)}" target="_blank" rel="noopener">View image</a>`:''}</td><td class="vals">${vals(p)}</td>
+   <td><select class="st ${CL[t]}" onchange="setOv(${gi},${i},this.value)">${Object.keys(LBL).map(x=>`<option value="${x}" ${x===t?'selected':''}>${GL[x]} ${LBL[x]}</option>`).join('')}</select>${ov?'<span class="tag">overridden</span>':d.root?'<span class="tag" style="background:var(--Sb);color:var(--S)">root cause</span>':d.held?'<span class="tag">held</span>':''}</td>
+   <td><button class="why" aria-expanded="${open}" onclick="tg('${k}')">${open?'Hide':'Why'}</button></td><td><input class="note" placeholder="optional" value="${esc(ov?.note||'')}" oninput="setNote('${k}',this.value)" ${ov?'':'disabled'}></td></tr>
    ${open?`<tr class="tr"><td></td><td colspan="6"><ul>${d.f.map(x=>`<li class="${x.lvl}"><i>${esc(x.rule)}</i>${esc(x.msg)}</li>`).join('')}</ul></td></tr>`:''}`}).join('')}</tbody></table></div>
-  <div class="gf"><b>Needs human eyes (a text tool can't see photos):</b> main image is a colour swatch? (fine if the product is still identifiable) · several colours combined in one frame? (fine if they match what's declared) · secondary image shows a different variation? · any claim listed under “why?” is visible on the pack.</div></section>`}).join('')}`}
+  <details class="gf"><summary>Photo checks a text tool can't do</summary><p>main image is a colour swatch? (fine if the product is still identifiable) · several colours combined in one frame? (fine if they match what's declared) · secondary image shows a different variation? · any claim listed under “why?” is visible on the pack.</p></details></section>`}).join('')}`;FRESH=false}
 function tg(k){OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()}
 function setOv(g,i,t){const k=g+':'+i;if(t===DATA[g].D[i].tag)delete OV[k];else OV[k]={tag:t,note:OV[k]?.note||''};render()}
 function toggleAllBrands(){
@@ -248,7 +319,7 @@ const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
 function csv(){const r=[['File','Group','GTIN','Brand','Title','Engine verdict','Final verdict','Override note','Findings']];
  DATA.forEach((g,gi)=>g.P.forEach((p,i)=>{const d=g.D[i],k=gi+':'+i;r.push([g.file,g.label,p.gtin,p.brand,p.title,LBL[d.tag],LBL[fin(gi,i)],OV[k]?.note||'',d.f.filter(x=>x.lvl!=='ok'&&x.lvl!=='info').map(x=>x.rule+': '+x.msg).join(' | ')])}));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='variant-verdicts.csv';a.click()}
-function tsv(b){const t=DATA.flatMap((g,gi)=>g.P.map((p,i)=>p.gtin+'\t'+LBL[fin(gi,i)])).join('\n');const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy GTIN → tag',1400)};
+function tsv(b){const t=DATA.flatMap((g,gi)=>g.P.map((p,i)=>p.gtin+'\t'+LBL[fin(gi,i)])).join('\n');const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy GTIN and verdict',1400)};
  (navigator.clipboard?navigator.clipboard.writeText(t).then(done,()=>{}):Promise.resolve()).catch(()=>{})}
 // ── demo export (same DOM shape as Wall-E)
 function demoHTML(){
